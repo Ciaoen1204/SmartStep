@@ -303,6 +303,7 @@ function nextRound() {
       memoryCredit=0;
     }
     show(level()===2?"先觀察，稍後請倒過來踩":"先觀察花朵，稍後依序踩");
+    get("stimulus").className = "stimulus";
     get("stimulus").replaceChildren();
     setPhase("memory-intro",1000);
   } else {
@@ -321,6 +322,8 @@ function nextRound() {
   }
 }
 function previewStep() {
+  get("stimulus").className = "stimulus";
+  note(level() === 2 ? "記住每朵花，全部顯示完後倒序作答。" : "記住每朵花，全部顯示完後依序作答。");
   const flower=sequence[display++];
   show(`觀察花朵 ${display}／${sequence.length}`);
   get("stimulus").innerHTML=cognitiveIcon("forest",forestIcons[letters.indexOf(flower)]);
@@ -406,6 +409,10 @@ function edge(zone, down) {
   }
 }
 function pause(message) {
+  if (game === "forest" && ["memory-intro","preview","preview-gap"].includes(phase)) {
+    memoryRetry = true;
+    step = sequence.length;
+  }
   stopMusic();
   elapsed = openTime();
   activeSince = null;
@@ -491,6 +498,7 @@ get("repeat").onclick = () => {replayCount++;memoryRetry=true;nextRound();};
 async function enterStageFullscreen() {
   try { await stage.requestFullscreen(); }
   catch { stage.classList.add("stage-expanded"); }
+  stage.scrollTop = 0;
   updateFullscreenButton();
 }
 function stageIsFullscreen() {
@@ -498,6 +506,7 @@ function stageIsFullscreen() {
 }
 function updateFullscreenButton() {
   get("fullscreen").textContent = stageIsFullscreen() ? "退出全螢幕" : "全螢幕";
+  document.documentElement.classList.toggle("stage-fullscreen-active",stageIsFullscreen());
 }
 async function leaveStageFullscreen() {
   stage.classList.remove("stage-expanded");

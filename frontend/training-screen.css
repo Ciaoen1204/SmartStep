@@ -1,0 +1,24 @@
+/* Keep all stage regions in normal grid flow when the stage fills the screen. */
+html.stage-fullscreen-active,html.stage-fullscreen-active body{overflow:hidden}
+.training-stage>.scores{grid-template-columns:repeat(auto-fit,minmax(75px,1fr));margin:6px 0 14px}
+.training-stage.stage-expanded{position:fixed;inset:0;z-index:100;border-radius:0}
+body .training-stage:is(:fullscreen,.stage-expanded){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(80px,1fr) auto auto;align-items:stretch;align-content:start;gap:clamp(4px,1vh,10px);width:100%;height:100dvh;min-height:0;max-height:100dvh;box-sizing:border-box;padding:clamp(8px,1.5vh,18px);margin:0;border-radius:0;overflow:auto;background:var(--paper,#fffdf8)}
+.training-stage:is(:fullscreen,.stage-expanded)>.stage-actions{grid-row:1;justify-content:center;width:100%;margin:0;gap:8px}
+.training-stage:is(:fullscreen,.stage-expanded)>.stage-actions button{font-size:clamp(.85rem,1.8vh,1rem);padding:6px 14px;min-height:34px}
+.training-stage:is(:fullscreen,.stage-expanded)>.scores{grid-row:2;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;max-width:1100px;justify-self:center;margin:0;gap:4px 8px}
+.training-stage:is(:fullscreen,.stage-expanded)>.scores dt{font-size:clamp(.65rem,1.6vh,.85rem);line-height:1.25}
+.training-stage:is(:fullscreen,.stage-expanded)>.scores dd{font-size:clamp(.85rem,2.3vh,1.2rem);line-height:1.25;margin:3px 0 0;overflow-wrap:anywhere}
+.training-stage:is(:fullscreen,.stage-expanded)>#cue{grid-row:3;font-size:clamp(1.3rem,4vh,2.4rem);line-height:1.2;text-align:center;margin:0;width:100%;align-self:start}
+.training-stage:is(:fullscreen,.stage-expanded)>#feedback{grid-row:4;font-size:clamp(.85rem,2vh,1rem);line-height:1.35;margin:0;text-align:center}
+body .training-stage:is(:fullscreen,.stage-expanded)>.scene{grid-row:5;width:100%;max-width:1100px;height:100%;min-height:0;margin:0;justify-self:center;align-self:stretch;aspect-ratio:auto}
+.training-stage:is(:fullscreen,.stage-expanded)>.scene>.landscape{width:100%;height:100%;object-fit:contain}
+.training-stage:is(:fullscreen,.stage-expanded) .stimulus{inset:5% 10% 10%;font-size:clamp(1.2rem,3.5vh,2.4rem);min-height:0}
+.training-stage:is(:fullscreen,.stage-expanded) .stimulus>svg,.training-stage:is(:fullscreen,.stage-expanded) .stimulus>i{width:clamp(44px,18vh,130px);max-height:100%;height:auto}
+.training-stage:is(:fullscreen,.stage-expanded)>#repeat{grid-row:6;justify-self:center;margin:0;padding:5px 14px}
+.training-stage:is(:fullscreen,.stage-expanded)>.training-zones{grid-row:7;width:100%;max-width:1100px;justify-self:center;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.training-stage:is(:fullscreen,.stage-expanded)>.training-zones button{min-height:clamp(58px,11vh,106px);padding:5px 10px;gap:2px 8px;grid-template-columns:auto auto;justify-content:center;align-content:center}
+.training-stage:is(:fullscreen,.stage-expanded)>.training-zones button i{width:clamp(26px,4.8vh,42px);height:auto}
+.training-stage:is(:fullscreen,.stage-expanded)>.training-zones button strong{font-size:clamp(1.4rem,4.3vh,2.6rem);line-height:1.05}
+.training-stage:is(:fullscreen,.stage-expanded)>.training-zones button span{grid-column:1/-1;font-size:clamp(1rem,2.7vh,1.6rem);font-weight:700;line-height:1.15;text-align:center}
+@media(max-width:540px){.training-stage:is(:fullscreen,.stage-expanded)>.scores{grid-template-columns:repeat(4,minmax(0,1fr))}.training-stage:is(:fullscreen,.stage-expanded)>#cue{font-size:clamp(1.2rem,3vh,1.7rem)}}
+@media(max-height:480px){body .training-stage:is(:fullscreen,.stage-expanded){grid-template-rows:auto auto auto auto minmax(90px,1fr) auto auto}.training-stage:is(:fullscreen,.stage-expanded)>.training-zones button{min-height:48px}.training-stage:is(:fullscreen,.stage-expanded)>.scores dt{font-size:.65rem}.training-stage:is(:fullscreen,.stage-expanded)>.scores dd{font-size:.85rem}}

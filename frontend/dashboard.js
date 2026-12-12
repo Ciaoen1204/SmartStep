@@ -4,8 +4,7 @@ const reading = document.querySelector("#reading");
 const pressed = document.querySelector("#pressed");
 const updated = document.querySelector("#updated");
 const detail = document.querySelector("#detail");
-const canvas = document.querySelector("#chart");
-const ctx = canvas.getContext("2d");
+const chartView = new ZoneCharts();
 let series = [];
 let latestPacket, baseline, recommendation, awaitingCalibration = false;
 const monitorMode = document.querySelector("#monitor-mode");
@@ -32,7 +31,7 @@ function showPhysical(snapshot) {
     const sample = snapshot.zone_samples?.[id]?.at(-1);
     tile.querySelector("strong").textContent = sample ? sample[1].toLocaleString() : "—";
     tile.querySelector("small").textContent = !sample ? "尚未整合" : !snapshot.connected ? "上次讀值"
-      : `${sample[2] ? "按壓中" : "已放開"} · 平均 ${snapshot.filtered[id]}`;
+      : `${sample[2] ? "按壓中" : "已放開"} · 平均 ${snapshot.filtered?.[id] ?? "—"}`;
     tile.classList.toggle("active", Boolean(snapshot.connected && sample?.[2]));
   }
   updated.textContent = snapshot.updated ? `最近心跳 ${clock(snapshot.updated)}` : "尚無更新";
@@ -51,9 +50,7 @@ function showPhysical(snapshot) {
     item.textContent = `${clock(e.at)} · ${e.zone ?? "A"} 區${e.event==="PRESS"?"按下":"放開"} · ADC ${e.raw}`;
     return item;
   }));
-  const selected = byId("chart-zone").value;
-  series = snapshot.zone_samples?.[selected] ?? (selected === "A" ? snapshot.samples : []);
-  plot();
+  chartView.setData(snapshot.zone_samples ?? {A:snapshot.samples ?? []});
 }
 
 function byId(id) { return document.getElementById(id); }
@@ -94,12 +91,11 @@ function showSimulation() {
     tile.querySelector("small").textContent = event?.down ? "模擬按壓" : "模擬待命";
     tile.classList.toggle("active",Boolean(event?.down));
   }
-  series = simulatedSamples.get(byId("chart-zone").value) ?? [];
   updated.textContent = "模擬資料";
   byId("calibration-status").textContent = "校正適用於實體接線";
   byId("event-total").textContent = "模擬區域狀態";
   byId("events").replaceChildren();
-  plot();
+  chartView.setData(Object.fromEntries(simulatedSamples));
 }
 monitorMode.onchange = () => {
   if (monitorMode.value === "simulation") showSimulation();
@@ -122,44 +118,6 @@ if (channel) channel.onmessage = ({data}) => {
 };
 
 // 使用原生 Canvas，離線時也能繪製 USB 資料。
-function plot() {
-  const { width, height } = canvas.getBoundingClientRect();
-  const ratio = window.devicePixelRatio || 1;
-  canvas.width = width * ratio;
-  canvas.height = height * ratio;
-  ctx.scale(ratio, ratio);
-  const left = 50, right = width - 14, top = 12, bottom = height - 25;
-  ctx.font = "12px system-ui";
-  ctx.fillStyle = "#56645e";
-  ctx.strokeStyle = "#dedfd4";
-  for (let i = 0; i <= 4; i++) {
-    const y = bottom - (bottom - top) * i / 4;
-    ctx.fillText(Math.round(65535 * i / 4).toLocaleString(), 0, y + 4);
-    ctx.beginPath();
-    ctx.moveTo(left, y);
-    ctx.lineTo(right, y);
-    ctx.stroke();
-  }
-  ctx.fillText("20 秒前", left, height - 4);
-  ctx.fillText("現在", right - 25, height - 4);
-  if (series.length === 0) return;
-  const last = series.at(-1)[0];
-  ctx.beginPath();
-  let first = true;
-  for (const [ms, raw] of series) {
-    const age = (last - ms) / 20000;
-    if (age > 1) continue;
-    const x = right - age * (right - left);
-    const y = bottom - (raw / 65535) * (bottom - top);
-    if (first) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-    first = false;
-  }
-  ctx.strokeStyle = "#246c53";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-}
-
 function showStatus(online, label) {
   if (connection.textContent !== label) connection.textContent = label;
   connection.classList.toggle("online", online);
@@ -183,5 +141,4 @@ function connect() {
   };
 }
 
-new ResizeObserver(plot).observe(canvas);
 connect();

@@ -1,5 +1,6 @@
 const get = id => document.getElementById(id);
 const tiles = [...document.querySelectorAll("[data-zone]")];
+const stage = document.querySelector(".training-stage");
 const letters = ["A", "B", "C", "D"];
 const names = ["左前", "右前", "左後", "右後"];
 const fruits = ["蘋果", "香蕉", "葡萄", "橘子"];
@@ -73,6 +74,7 @@ function render() {
   get("start").disabled = busy || !bankReady || !simulated() && !connected;
   get("pause").disabled = !busy || phase === "saving" || phase === "paused" && !simulated() && !connected;
   get("pause").textContent = phase === "paused" ? "繼續" : "暫停";
+  get("fullscreen").disabled = !busy;
   get("stop").disabled = !busy || phase === "saving";
   get("mode-help").textContent = simulated() ? "模擬測試 · 滑鼠、觸控或 Q／E／Z／C" : `實體模式 · 可用 ${availableZones.join("、")} 區，放開再踩才能作答`;
   get("connection").textContent = connected ? connectionType+" 已連線" : "等待 ESP32";
@@ -206,6 +208,7 @@ function nextRound() {
       memoryCredit=0;
     }
     show(level()===2?"先觀察，稍後請倒過來踩":"先觀察花朵，稍後依序踩");
+    get("stimulus").className = "stimulus";
     get("stimulus").replaceChildren();
     setPhase("memory-intro",1000);
   } else {
@@ -223,6 +226,8 @@ function nextRound() {
   }
 }
 function previewStep() {
+  get("stimulus").className = "stimulus";
+  note(level() === 2 ? "記住每朵花，全部顯示完後倒序作答。" : "記住每朵花，全部顯示完後依序作答。");
   const flower=sequence[display++];
   show(`觀察花朵 ${display}／${sequence.length}`);
   get("stimulus").innerHTML=cognitiveIcon("forest",letters.indexOf(flower));
@@ -307,6 +312,10 @@ function edge(zone, down) {
   if (simulated()) channel?.postMessage({zone, down, raw:down ? 36000 : 0});
 }
 function pause(message) {
+  if (game === "forest" && ["memory-intro","preview","preview-gap"].includes(phase)) {
+    memoryRetry = true;
+    step = sequence.length;
+  }
   stopMusic();
   elapsed = openTime();
   activeSince = null;
@@ -321,6 +330,7 @@ async function saveFinish() {
     await post("session/" + session.id + "/finish", finishPayload);
     location.assign("/result.html?id=" + session.id);
   } catch {
+    await leaveStageFullscreen();
     show("目前無法儲存");
     note("確認本機服務正常後，按「重試儲存」。");
     setPhase("save-error");
@@ -361,12 +371,29 @@ get("start").onclick = () => {
 get("pause").onclick = () => phase === "paused" ? countdown() : pause("選擇繼續後會重新倒數。");
 get("stop").onclick = () => finish("stopped");
 get("repeat").onclick = () => {replayCount++;memoryRetry=true;nextRound();};
-get("fullscreen").onclick = async () => {
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
-  } catch { note("此瀏覽器無法開啟全螢幕，可用瀏覽器的全螢幕功能。"); }
-};
+async function enterStageFullscreen() {
+  try { await stage.requestFullscreen(); }
+  catch { stage.classList.add("stage-expanded"); }
+  stage.scrollTop = 0;
+  updateFullscreenButton();
+}
+function stageIsFullscreen() {
+  return document.fullscreenElement === stage || stage.classList.contains("stage-expanded");
+}
+function updateFullscreenButton() {
+  get("fullscreen").textContent = stageIsFullscreen() ? "退出全螢幕" : "全螢幕";
+  document.documentElement.classList.toggle("stage-fullscreen-active",stageIsFullscreen());
+}
+async function leaveStageFullscreen() {
+  stage.classList.remove("stage-expanded");
+  if (document.fullscreenElement === stage) await document.exitFullscreen().catch(()=>{});
+  updateFullscreenButton();
+}
+get("fullscreen").onclick = () => stageIsFullscreen() ? leaveStageFullscreen() : enterStageFullscreen();
+document.addEventListener("fullscreenchange", updateFullscreenButton);
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && stage.classList.contains("stage-expanded")) void leaveStageFullscreen();
+});
 mode.onchange = () => {
   for (const zone of held) if (simulated()) channel?.postMessage({zone,down:false,raw:0});
   held.clear();

@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>智慧踩踏地墊｜感測監控</title>
   <link rel="stylesheet" href="style.css">
-  <script src="dashboard.js" defer></script>
+  <link rel="stylesheet" href="/monitor-layout.css?v=four-zones-1">
+  <script src="/monitor-charts.js?v=four-zones-1" defer></script>
+  <script src="dashboard.js?v=four-zones-1" defer></script>
 </head>
 <body>
   <header>
@@ -31,8 +33,8 @@
         </div>
       </section>
       <section class="panel trend">
-        <div class="panel-head"><h2>即時曲線</h2><label>區域 <select id="chart-zone"><option>A</option><option>B</option><option>C</option><option>D</option></select></label><span>最近 20 秒</span></div>
-        <canvas id="chart" role="img" aria-label="所選區域最近 20 秒的 ADC 原始讀值折線圖"></canvas>
+        <div class="panel-head"><h2>即時曲線</h2><label>區域 <select id="chart-zone"><option value="all">四區同時顯示</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label><span>最近 20 秒</span></div>
+        <div id="zone-charts" class="monitor-chart-grid"><figure data-chart-zone="A"><figcaption><strong>A 區</strong><span data-chart-reading>等待資料</span></figcaption><canvas id="chart-a" role="img" aria-label="A 區最近 20 秒 ADC 曲線"></canvas></figure><figure data-chart-zone="B"><figcaption><strong>B 區</strong><span data-chart-reading>等待資料</span></figcaption><canvas id="chart-b" role="img" aria-label="B 區最近 20 秒 ADC 曲線"></canvas></figure><figure data-chart-zone="C"><figcaption><strong>C 區</strong><span data-chart-reading>等待資料</span></figcaption><canvas id="chart-c" role="img" aria-label="C 區最近 20 秒 ADC 曲線"></canvas></figure><figure data-chart-zone="D"><figcaption><strong>D 區</strong><span data-chart-reading>等待資料</span></figcaption><canvas id="chart-d" role="img" aria-label="D 區最近 20 秒 ADC 曲線"></canvas></figure></div><p class="monitor-chart-note">四區使用相同 ADC 刻度。每區以自己的最新樣本為基準，顯示最近 20 秒，可選單區放大。</p>
         <div class="chart-footer"><span>ADC 原始值 · 0–65,535</span><span id="updated">尚無更新</span></div>
       </section>
     </div>
