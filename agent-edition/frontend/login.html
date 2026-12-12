@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>訓練登入｜智慧踩踏地墊</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/login.js" defer></script>
+</head>
+<body class="login-page">
+  <header><a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>智慧踩踏地墊</a><a href="/">回首頁</a></header>
+  <main>
+    <section class="intro"><h1 id="login-title">訓練登入</h1><p>使用自己的帳號登入，訓練紀錄會自動儲存。</p></section>
+    <form id="login-form" class="panel settings-panel">
+      <label>帳號 <input name="account" autocomplete="username" required maxlength="32" placeholder="輸入註冊時的名稱或帳號代碼"></label>
+      <label>密碼 <input name="password" type="password" placeholder="至少 6 個字元" autocomplete="current-password" required minlength="6" maxlength="128"></label>
+      <label id="confirm-field" hidden>確認密碼 <input name="confirm" type="password" autocomplete="new-password" disabled></label>
+      <div class="actions"><button class="primary" id="login-submit">登入</button><button type="button" id="login-switch">建立新帳號</button></div>
+      <p id="login-message" role="status"></p>
+
+    </form>
+    <p class="fine">工作人員請前往 <a href="/users.html">使用者管理</a> 設定週報收件人或重設密碼。</p>
+  </main>
+</body>
+</html>

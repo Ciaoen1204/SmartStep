@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智慧踩踏地墊｜感測監控</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Smart Step Mat</div>
+    <nav aria-label="主要頁面"><a href="/">首頁</a><a href="/games.html">遊戲</a><a href="/history.html">紀錄</a><a href="/users.html">使用者管理</a><a href="/reports.html">報告</a><a href="/monitor.html" aria-current="page">硬體</a><a href="/settings.html">設定</a></nav>
+    <span id="connection" class="connection" role="status">正在連線</span>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>感測監控</h1>
+      <p id="device-info">ESP32-S3 · 等待連線</p>
+    </section>
+    <div class="layout">
+      <section class="panel">
+        <h2>踩踏區域</h2>
+        <div class="orientation">前方</div>
+        <div class="zones">
+          <div class="zone live" id="zone-a"><div><b>A</b><span>左前</span></div><strong id="reading">—</strong><small id="pressed">等待資料</small></div>
+          <div class="zone"><div><b>B</b><span>右前</span></div><strong>—</strong><small>尚未整合</small></div>
+          <div class="zone"><div><b>C</b><span>左後</span></div><strong>—</strong><small>尚未整合</small></div>
+          <div class="zone"><div><b>D</b><span>右後</span></div><strong>—</strong><small>尚未整合</small></div>
+        </div>
+      </section>
+      <section class="panel trend">
+        <div class="panel-head"><h2>即時曲線</h2><label>區域 <select id="chart-zone"><option>A</option><option>B</option><option>C</option><option>D</option></select></label><span>最近 20 秒</span></div>
+        <canvas id="chart" role="img" aria-label="所選區域最近 20 秒的 ADC 原始讀值折線圖"></canvas>
+        <div class="chart-footer"><span>ADC 原始值 · 0–65,535</span><span id="updated">尚無更新</span></div>
+      </section>
+    </div>
+    <p class="detail" id="detail">正在連接本機監控程式</p>
+    <div class="layout page-actions">
+      <section class="panel"><h2>A 區校正</h2><p id="calibration-status">等待裝置</p><p>放開地墊，取樣後再正常按住並取樣。</p>
+        <div class="actions"><button id="baseline">取放開基準</button><button id="load">取按壓讀值</button><button id="apply-calibration">套用建議門檻</button></div>
+        <p id="calibration-tip" role="status"></p>
+      </section>
+      <section class="panel"><h2>即時事件</h2><p id="event-total">累計按下 0 次</p><ol id="events"></ol></section>
+    </div>
+  </main>
+</body>
+</html>

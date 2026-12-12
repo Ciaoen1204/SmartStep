@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智慧踩踏地墊｜照護者週報</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/game-art.js" defer></script>
+  <script src="/cognitive.js" defer></script>
+  <script src="/pages.js" defer></script>
+  <script src="/agent.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Smart Step Mat</a>
+    <nav aria-label="主要頁面"><a href="/">首頁</a><a href="/games.html">遊戲</a><a href="/history.html">紀錄</a><a href="/users.html">使用者管理</a><a href="/reports.html" aria-current="page">報告</a><a href="/monitor.html">硬體</a><a href="/settings.html">設定</a></nav>
+    <span class="connection" id="device-state" role="status">讀取連線狀態</span>
+  </header>
+  <main>
+    <section class="intro"><h1>照護者週報</h1><p id="agent-status">讀取 AI 與寄信設定…</p></section>
+    <div class="layout agent-layout">
+      <section class="panel">
+        <h2>產生週報</h2>
+        <form id="report-form" class="settings-panel compact">
+          <label>使用者 <select name="user" id="report-user"></select></label>
+          <label>統計到哪一天（含當天，往前 7 天） <input name="end" type="date"></label>
+          <label class="check"><input name="sim" type="checkbox"> 包含模擬測試紀錄（僅供展示）</label>
+          <label>給 AI 的補充（選填） <input name="note" maxlength="200"></label>
+          <button class="link-button primary">立即產生草稿</button>
+        </form>
+        <p id="report-tip" role="status"></p>
+        <p class="fine" id="schedule-note"></p>
+        <h3>最近的報告</h3>
+        <div id="report-list" class="agent-list"></div>
+      </section>
+      <section class="panel" id="report-detail">
+        <h2 id="report-title">選擇一份報告預覽</h2>
+        <div id="report-body" hidden>
+          <p id="report-meta" class="fine"></p>
+          <ul id="report-alerts" class="alerts"></ul>
+          <iframe id="report-preview" title="週報預覽（家屬收到的樣子）" sandbox="allow-same-origin"></iframe>
+          <details><summary>修改內文（按「儲存修改」後預覽會更新）</summary>
+            <textarea id="report-text" rows="14" aria-label="內文"></textarea>
+          </details>
+          <p id="report-warn" role="status" class="warn"></p>
+          <p id="report-recipients" class="fine"></p>
+          <div class="actions"><button id="save-report">儲存修改</button><button id="send-report" class="primary">寄出</button></div>
+          <details><summary>查看統計資料（AI 只拿到這些）</summary><pre id="report-stats"></pre></details>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

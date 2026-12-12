@@ -1,0 +1,5 @@
+SSID = "your-wifi"
+PASSWORD = "your-password"
+SERVER = "http://192.168.1.10:8000"
+DEVICE_ID = "step-mat-d"
+ZONES = {"D": (4, 12000, 8000)}

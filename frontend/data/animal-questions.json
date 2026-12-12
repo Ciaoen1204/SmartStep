@@ -1,0 +1,154 @@
+[
+  {
+    "id": "animal-0-0",
+    "game_mode": "animal",
+    "stimulus": "兔子",
+    "correct_zone": "A",
+    "base": true,
+    "category": "陸地"
+  },
+  {
+    "id": "animal-0-1",
+    "game_mode": "animal",
+    "stimulus": "大象",
+    "correct_zone": "A",
+    "base": false,
+    "category": "陸地"
+  },
+  {
+    "id": "animal-0-2",
+    "game_mode": "animal",
+    "stimulus": "長頸鹿",
+    "correct_zone": "A",
+    "base": false,
+    "category": "陸地"
+  },
+  {
+    "id": "animal-0-3",
+    "game_mode": "animal",
+    "stimulus": "馬",
+    "correct_zone": "A",
+    "base": false,
+    "category": "陸地"
+  },
+  {
+    "id": "animal-0-4",
+    "game_mode": "animal",
+    "stimulus": "獅子",
+    "correct_zone": "A",
+    "base": false,
+    "category": "陸地"
+  },
+  {
+    "id": "animal-1-0",
+    "game_mode": "animal",
+    "stimulus": "金魚",
+    "correct_zone": "B",
+    "base": true,
+    "category": "水中"
+  },
+  {
+    "id": "animal-1-1",
+    "game_mode": "animal",
+    "stimulus": "鯊魚",
+    "correct_zone": "B",
+    "base": false,
+    "category": "水中"
+  },
+  {
+    "id": "animal-1-2",
+    "game_mode": "animal",
+    "stimulus": "水母",
+    "correct_zone": "B",
+    "base": false,
+    "category": "水中"
+  },
+  {
+    "id": "animal-1-3",
+    "game_mode": "animal",
+    "stimulus": "章魚",
+    "correct_zone": "B",
+    "base": false,
+    "category": "水中"
+  },
+  {
+    "id": "animal-1-4",
+    "game_mode": "animal",
+    "stimulus": "海馬",
+    "correct_zone": "B",
+    "base": false,
+    "category": "水中"
+  },
+  {
+    "id": "animal-2-0",
+    "game_mode": "animal",
+    "stimulus": "燕子",
+    "correct_zone": "C",
+    "base": true,
+    "category": "天空"
+  },
+  {
+    "id": "animal-2-1",
+    "game_mode": "animal",
+    "stimulus": "老鷹",
+    "correct_zone": "C",
+    "base": false,
+    "category": "天空"
+  },
+  {
+    "id": "animal-2-2",
+    "game_mode": "animal",
+    "stimulus": "麻雀",
+    "correct_zone": "C",
+    "base": false,
+    "category": "天空"
+  },
+  {
+    "id": "animal-2-3",
+    "game_mode": "animal",
+    "stimulus": "蜂鳥",
+    "correct_zone": "C",
+    "base": false,
+    "category": "天空"
+  },
+  {
+    "id": "animal-2-4",
+    "game_mode": "animal",
+    "stimulus": "鴿子",
+    "correct_zone": "C",
+    "base": false,
+    "category": "天空"
+  },
+  {
+    "id": "animal-3-0",
+    "game_mode": "animal",
+    "stimulus": "青蛙",
+    "correct_zone": "D",
+    "base": true,
+    "category": "濕地"
+  },
+  {
+    "id": "animal-3-1",
+    "game_mode": "animal",
+    "stimulus": "蟾蜍",
+    "correct_zone": "D",
+    "base": false,
+    "category": "濕地"
+  },
+  {
+    "id": "animal-3-2",
+    "game_mode": "animal",
+    "stimulus": "蠑螈",
+    "correct_zone": "D",
+    "base": false,
+    "category": "濕地"
+  },
+  {
+    "id": "animal-3-3",
+    "game_mode": "animal",
+    "stimulus": "水螈",
+    "correct_zone": "D",
+    "base": false,
+    "category": "濕地"
+  }
+]

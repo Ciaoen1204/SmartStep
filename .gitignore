@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.bin
+data/*.sqlite3*
+esp32/config.py
+esp32/boards/*/config.py
+.env
+.env.*
+!.env.example
+agent-edition/tmp*/

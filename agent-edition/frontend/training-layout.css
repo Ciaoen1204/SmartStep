@@ -1,0 +1,92 @@
+.training-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.training-layout [hidden] {
+  display: none !important;
+}
+
+body:not(.playing) .training-controls {
+  width: min(100%, 42rem);
+  margin-inline: auto;
+}
+
+body.playing > header,
+body.playing main > .intro {
+  display: none;
+}
+
+body.playing main {
+  width: 100%;
+  max-width: none;
+  padding: clamp(8px, 2vh, 24px);
+  box-sizing: border-box;
+}
+
+body.playing .training-stage {
+  min-height: calc(100dvh - 48px);
+}
+
+.training-stage .scores {
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  margin: 6px 0 14px;
+}
+
+body.playing .training-stage .scene {
+  width: min(100%, 1050px, 105vh);
+  margin-inline: auto;
+}
+
+.training-stage:is(:fullscreen, .stage-expanded) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: clamp(8px, 2vh, 26px);
+  overflow: auto;
+  background: var(--paper, #fffdf8);
+}
+
+.training-stage.stage-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  border-radius: 0;
+}
+
+.training-stage:is(:fullscreen, .stage-expanded) :is(.stage-actions, .scores, .training-zones) {
+  width: min(100%, 1050px);
+}
+
+.stroop-stage .scene { background: #fffdf8; }
+.stroop-stage .scene .landscape { opacity: .12; }
+.stroop-stage .stimulus { inset: 0; }
+.stroop-stage .stimulus .stroop-word {
+  font-size: clamp(2.5rem, 9vw, 7rem);
+  font-weight: 850;
+  line-height: 1.1;
+  text-shadow: none;
+}
+
+.fruit-count-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  width: min(100%, 360px);
+}
+
+.fruit-count-grid svg { display: block; width: 100%; max-height: 9vh; }
+
+.training-stage .training-zones button strong {
+  font-size: clamp(1.8rem, 4.4vw, 3.4rem);
+  line-height: 1.05;
+}
+
+.training-stage .training-zones button span {
+  grid-column: 1 / -1;
+  font-size: clamp(1.2rem, 3vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

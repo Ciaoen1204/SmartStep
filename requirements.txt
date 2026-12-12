@@ -1,0 +1,7 @@
+esptool==5.7.0
+mpremote==1.29.0
+pyserial==3.5
+matplotlib==3.10.9
+fastapi==0.162.5
+uvicorn==0.54.0
+websockets==16.1.1

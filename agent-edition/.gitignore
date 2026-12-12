@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.env
+.env.*
+!.env.example
+supabase/.temp/
+tmp*/
+*.log
+*.pyc
+data/*.sqlite3*

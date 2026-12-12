@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智慧踩踏地墊｜互動訓練</title>
+  <link rel="stylesheet" href="style.css?v=advanced-1">
+  <link rel="stylesheet" href="training-layout.css?v=large-zones">
+  <script src="game-art.js" defer></script>
+  <script src="cognitive.js?v=advanced-1" defer></script>
+  <script src="training.js?v=advanced-4" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Smart Step Mat</div>
+    <nav aria-label="主要頁面"><a href="/">首頁</a><a href="/games.html">遊戲</a><a href="/history.html">紀錄</a><a href="/users.html">使用者管理</a><a href="/reports.html">報告</a><a href="/monitor.html">硬體</a><a href="/settings.html">設定</a></nav>
+    <span id="connection" class="connection" role="status">等待 ESP32</span>
+  </header>
+  <main>
+    <section class="intro">
+      <h1 id="game-title">水果採集</h1>
+      <p id="game-description"></p>
+    </section>
+    <div class="layout training-layout">
+      <section class="panel training-controls">
+        <h2>訓練設定</h2>
+          <label for="difficulty">難度</label>
+          <select id="difficulty" aria-describedby="difficulty-help"><option value="easy">簡單</option><option value="normal">普通</option><option value="hard">困難｜進階題</option></select>
+          <p id="difficulty-help"></p>
+          <label id="shuffle-setting"><input id="shuffle-options" type="checkbox"> 每題打亂踏板選項</label>
+          <label for="reposition">每題回定位間隔</label>
+          <select id="reposition"><option value="1500">1.5 秒</option><option value="2000" selected>2 秒</option><option value="3000">3 秒</option><option value="5000">5 秒</option></select>
+          <p id="tester-status">確認登入狀態…</p>
+          <div class="actions"><a class="link-button" id="tester-login" href="/login.html">測試者登入</a><button id="tester-logout" hidden>登出／換人</button></div>
+          <p id="plan-note" class="plan-note" hidden></p>
+          <label for="challenge-type">訓練形式</label>
+          <select id="challenge-type"><option value="time">固定時間</option><option value="questions">固定題數</option><option value="practice">不限時間練習</option></select>
+          <label id="duration-label" for="duration">訓練時間</label>
+          <select id="duration"><option value="15">15 秒</option><option value="20">20 秒</option><option value="30" selected>30 秒</option><option value="45">45 秒</option><option value="60">60 秒</option><option value="90">90 秒</option><option value="120">120 秒</option><option value="180">180 秒</option></select>
+          <label id="question-count-label" for="question-count" hidden>訓練題數</label>
+          <select id="question-count" hidden><option value="10">10 題</option><option value="20">20 題</option><option value="30">30 題</option></select>
+          <input type="hidden" id="format" value="timed">
+          <div id="stroop-settings" hidden>
+            <label for="stroop-mode">色彩迷宮規則</label>
+            <select id="stroop-mode"><option value="mixed">混合規則</option><option value="color_only">只按字體顏色</option><option value="word_only">只按文字意思</option></select>
+            <label for="stroop-ratio">干擾題比例（%）</label>
+            <input id="stroop-ratio" type="number" min="0" max="100" step="1" value="80">
+          </div>
+          <label><input id="contrast" type="checkbox"> 高對比介面</label>
+          <label for="pace">自訂作答速度</label><select id="pace"><option value="0.65">極速（65% 作答時間）</option><option value="0.8">快速（80% 作答時間）</option><option value="1" selected>標準</option><option value="1.5">多 50% 思考時間</option><option value="2">加倍思考時間</option></select>
+          <label><input id="assist" type="checkbox"> 練習時顯示答案提示</label>
+          <details><summary>地墊操作教學</summary><p>A 左前、B 右前、C 左後、D 右後。等題目呈現完，依下方對照選答案。每次只按一區，作答後放開。初次使用請先選練習，以手按確認每區。</p></details>
+        <p id="mode-help"></p>
+        <p id="start-error" role="alert" hidden></p>
+        <div class="actions">
+          <button id="start" class="primary">開始訓練</button>
+        </div>
+        <label for="volume">音量</label><input type="range" id="volume" min="0" max="100" value="35">
+        <label for="effects-volume">音效音量</label><input type="range" id="effects-volume" min="0" max="100" value="80">
+        <label for="music-volume">背景音樂音量</label><input type="range" id="music-volume" min="0" max="100" value="25">
+        <label><input type="checkbox" id="music"> 播放背景音樂</label>
+        <label><input type="checkbox" id="muted"> 靜音</label>
+      </section>
+      <section class="panel training-stage" aria-label="訓練出題區" hidden>
+        <div class="actions stage-actions">
+          <button id="pause" disabled>暫停</button>
+          <button id="stop" disabled>結束</button>
+          <button id="fullscreen">全螢幕</button>
+          <button id="retry-save" hidden>重試儲存</button>
+        </div>
+        <dl class="scores">
+          <div><dt id="remaining-label">剩餘時間</dt><dd id="remaining">30 秒</dd></div>
+          <div><dt>得分</dt><dd id="score">0</dd></div>
+          <div><dt>已作答題數</dt><dd id="progress">0</dd></div>
+          <div><dt>正確</dt><dd id="correct">0</dd></div>
+          <div><dt>錯誤</dt><dd id="wrong">0</dd></div>
+          <div><dt>逾時</dt><dd id="timeouts">0</dd></div>
+          <div><dt>平均反應</dt><dd id="average">—</dd></div>
+          <div><dt>上題反應</dt><dd id="last-reaction">—</dd></div>
+        </dl>
+        <h2 id="cue" aria-live="polite">準備好了嗎？</h2>
+        <p id="feedback" role="status"></p>
+        <div id="scene" class="scene"></div>
+        <button class="link-button" id="repeat" hidden>重播花朵</button>
+        <div class="zones training-zones">
+          <button data-zone="A"><i></i><strong>A</strong><span>左前</span></button>
+          <button data-zone="B"><i></i><strong>B</strong><span>右前</span></button>
+          <button data-zone="C"><i></i><strong>C</strong><span>左後</span></button>
+          <button data-zone="D"><i></i><strong>D</strong><span>右後</span></button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

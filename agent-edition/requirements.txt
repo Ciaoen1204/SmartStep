@@ -1,0 +1,10 @@
+esptool==5.7.0
+mpremote==1.29.0
+pyserial==3.5
+matplotlib==3.10.9
+fastapi==0.162.5
+uvicorn==0.54.0
+websockets==16.1.1
+google-genai==3.9.0
+python-dotenv==1.2.4
+psycopg[binary]==3.3.10

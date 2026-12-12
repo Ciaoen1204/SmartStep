@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智慧踩踏地墊｜系統設定</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/game-art.js" defer></script>
+  <script src="/cognitive.js" defer></script>
+  <script src="/pages.js" defer></script>
+<script src="/agent.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Smart Step Mat</a>
+    <nav aria-label="主要頁面"><a href="/">首頁</a><a href="/games.html">遊戲</a><a href="/history.html">紀錄</a><a href="/users.html">使用者管理</a><a href="/reports.html">報告</a><a href="/monitor.html">硬體</a><a href="/settings.html">設定</a></nav>
+    <span class="connection" id="device-state" role="status">讀取連線狀態</span>
+  </header>
+  <main><section class="intro"><h1>系統設定</h1><p>這些選項會套用到之後開啟的遊戲。</p></section><form class="panel settings-panel" id="settings-form"><label>預設難度 <select name="difficulty"><option value="easy">簡單</option><option value="normal">普通</option><option value="hard">困難</option></select></label><label>音量 <input name="volume" type="range" min="0" max="100"></label><label><input name="muted" type="checkbox"> 靜音</label><label><input name="reduced" type="checkbox"> 降低動畫</label><button class="link-button primary">儲存設定</button><p id="saved" role="status"></p></form><form class="panel settings-panel" id="agent-settings"><h2>照護者週報排程</h2>
+<label>每週哪一天 <select name="weekday"><option value="0">星期一</option><option value="1">星期二</option><option value="2">星期三</option><option value="3">星期四</option><option value="4">星期五</option><option value="5">星期六</option><option value="6">星期日</option></select></label>
+<label>時間（台北） <input name="time" type="time" required></label>
+<label class="check"><input name="auto" type="checkbox"> 產生後自動寄出（預設關閉：只產生草稿，由工作人員在「報告」頁確認後寄出）</label>
+<p class="fine">排程寫在本機伺服器裡：<strong>伺服器（start.bat）沒有開著就不會產生</strong>。當天晚一點才開機，會在開機後補產生一次。</p>
+<p id="agent-keys" class="fine"></p>
+<button class="link-button primary">儲存排程</button><p id="agent-saved" role="status"></p></form></main>
+</body>
+</html>

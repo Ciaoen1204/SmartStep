@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智慧踩踏地墊｜使用者管理</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/game-art.js" defer></script>
+  <script src="/cognitive.js" defer></script>
+  <script src="/pages.js" defer></script>
+  <script src="/agent.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Smart Step Mat</a>
+    <nav aria-label="主要頁面"><a href="/">首頁</a><a href="/games.html">遊戲</a><a href="/history.html">紀錄</a><a href="/users.html" aria-current="page">使用者管理</a><a href="/reports.html">報告</a><a href="/monitor.html">硬體</a><a href="/settings.html">設定</a></nav>
+    <span class="connection" id="device-state" role="status">讀取連線狀態</span>
+  </header>
+  <main class="manage-page">
+    <div class="training-entry"><div><strong>想開始訓練嗎？</strong><p id="entry-help">第一次使用？到登入頁選「建立新帳號」。</p></div><a class="link-button primary" id="start-link" href="/login.html">前往登入 →</a></div>
+    <section class="intro"><h1>使用者管理</h1><p>工作人員可在這裡設定週報收件人、管理訓練計畫或重設密碼。</p></section>
+    <div class="layout agent-layout">
+      <section class="panel">
+        <h2>選擇使用者</h2>
+        <div id="user-list" class="agent-list"></div>
+        <details id="new-user"><summary>代建帳號</summary><p class="fine">輸入英數或短橫線代碼，新增後再設定密碼。</p>
+        <form id="user-form" class="inline-form"><label>帳號代碼 <input name="code" required maxlength="12" pattern="[A-Za-z0-9\-]{1,12}" placeholder="U01"></label><button class="link-button primary">新增</button></form>
+        </details><p id="user-tip" role="status"></p>
+      </section>
+      <section class="panel" id="user-detail">
+        <h2 id="detail-title">請選擇要管理的使用者</h2>
+        <div id="detail-body" hidden>
+          <details id="password-settings"><summary>設定或重設密碼</summary>
+          <p class="fine">儲存後，這位使用者需要用新密碼重新登入。</p>
+          <form id="tester-password" class="inline-form"><label>新密碼（至少 6 個字元） <input name="password" type="password" autocomplete="new-password" required minlength="6" maxlength="128"></label><button class="link-button">儲存密碼</button></form>
+          <p id="tester-password-tip" role="status"></p>
+          </details>
+          <h3>週報收件人</h3>
+          <div id="caregiver-list" class="agent-list"></div>
+          <form id="caregiver-form" class="inline-form"><label>稱呼 <input name="name" required maxlength="30" placeholder="女兒"></label><label>Email <input name="email" type="email" required maxlength="120"></label><label class="check"><input name="receive" type="checkbox" checked> 接收週報</label><button class="link-button">新增收件人</button></form>
+          <p id="caregiver-tip" role="status"></p>
+          <a id="open-reports" href="/reports.html">前往製作與寄送週報 →</a>
+          <details id="plan-settings"><summary>訓練計畫</summary>
+          <p id="current-plan">尚無核准的計畫</p>
+          <form id="plan-form" class="inline-form"><label>給 AI 的補充（選填） <input name="note" maxlength="200" placeholder="例如：最近比較容易疲倦"></label><button class="link-button primary">產生建議</button></form>
+          <p id="plan-tip" role="status"></p>
+          <div id="plan-list"></div>
+          <p class="fine">建議範圍由程式規則決定：最近 3 場同一遊戲命中率 ≥ 90% 且誤踩率 ≤ 10% 可升一級；命中率 &lt; 70% 或誤踩率 &gt; 30% 降一級；其他維持；每週最多變動一級。AI 只在範圍內選擇並寫理由，核准後才會帶入遊戲。</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
