@@ -7,6 +7,7 @@ const fruits = ["蘋果", "香蕉", "葡萄", "橘子"];
 const games = cognitiveGames;
 const params = new URLSearchParams(location.search);
 const game = Object.hasOwn(games, params.get("game")) ? params.get("game") : "fruit";
+let dailyDeck;
 const settings = JSON.parse(localStorage.getItem("mat-settings") || "{}");
 const held = new Set();
 let phase = "idle", connected = false, lastSample = -1;
@@ -29,6 +30,10 @@ function scene() {
   get("scene").innerHTML = cognitiveScene(game)+'<div id="stimulus" class="stimulus"></div>';
 }
 scene();
+if (game === "daily") {
+  stage.classList.add("daily-stage");
+  get("daily-question-note").hidden = false;
+}
 loadCognitiveBank(game).then(data=>{bank=data;bankReady=true;render();})
   .catch(()=>note("題庫載入失敗，請重新整理頁面。"));
 get("volume").value = settings.volume ?? 35;
@@ -88,10 +93,10 @@ async function applyPlan() {
 function optionLabels(options,icons) {
   tiles.forEach((tile,i)=>{
     tile.querySelector("span").textContent=options[i];
-    tile.querySelector("i").innerHTML=game==="daily"?itemIcon(options[i]):cognitiveIcon(game,icons?.[i]??i);
+    tile.querySelector("i").innerHTML=game==="daily"?dailyOptionIcon(options[i]):cognitiveIcon(game,icons?.[i]??i);
   });
 }
-const defaultOptions={fruit:fruitNames,animal:animalOptions,daily:names,color:colorNames,forest:flowerNames};
+const defaultOptions={fruit:fruitNames,animal:animalOptions,daily:["雨傘","牙刷","水杯","枕頭"],color:colorNames,forest:flowerNames};
 optionLabels(defaultOptions[game]);
 
 function syncChallenge() {
@@ -130,7 +135,7 @@ function level() { return ["easy", "normal", "hard"].indexOf(get("difficulty").v
 const advancedHint = {
   fruit:"數一數每種水果，找出符合指定數量的一種。",
   animal:"同時判斷兩個特徵，選出符合的動物。",
-  daily:"先記住短暫出現的情境，再選答案。部分任務分兩步。",
+  daily:"閱讀生活情境，選出合適物品。部分任務分兩步。",
   color:"混合規則每題切換字體顏色與文字意思。",
   forest:"記住 5～7 朵花，再倒序作答。",
 };
@@ -307,7 +312,13 @@ function nextRound() {
     get("stimulus").replaceChildren();
     setPhase("memory-intro",1000);
   } else {
-    question = game === "color" ? stroopNext() : cognitiveQuestion(game,level(),availableZones,bank,dailyFollowUp);
+    question = game === "daily" ? dailyDeck.next(availableZones,dailyFollowUp) : game === "color" ? stroopNext() : cognitiveQuestion(game,level(),availableZones,bank,dailyFollowUp);
+    if (game === "daily" && !question) {
+      show("本難度題庫已完成");
+      note("本場已完成所有不重複題目。");
+      finish("completed");
+      return;
+    }
     if (shuffleOptions) question = shuffleAnswers(question);
     dailyFollowUp=false;
     get("scene").removeAttribute("data-success-zone");
@@ -315,7 +326,7 @@ function nextRound() {
     show(game==="daily"?"先看生活情境":question.label);
     const ruleChanged=game==="color"&&lastRule!==question.label;
     get("stimulus").innerHTML = ruleChanged?"":question.html;
-    optionLabels(game==="daily"?names:question.options,question.icons);
+    optionLabels(question.options,question.icons);
     if(question.present)get("stimulus").textContent = question.present;
     lastRule=question.label;
     setPhase(ruleChanged?"rule-change":"presenting",question.present?(level()===2?1350:2500):ruleChanged?(level()===2?700:1500):550);
@@ -340,7 +351,7 @@ function cue() {
   show(game === "forest" ? `現在輪到你了 · 已完成 ${step}／${sequence.length}` : question.label);
   if(game==="daily"){
     optionLabels(question.options,question.icons);
-    get("stimulus").textContent=level()===2?"":question.present;
+    get("stimulus").textContent=question.present;
   }
   if(game==="forest")get("stimulus").replaceChildren();
   note("");
@@ -458,6 +469,7 @@ function prepareSession() {
   elapsed = 0; activeSince = null; score = combo = correct = wrong = timeouts = 0;
   reactions = [];
   memoryRetry=false;replayCount=0;decision=null;lastRule=null;question=null;dailyFollowUp=false;
+  if (game === "daily") dailyDeck = createDailyQuestionDeck(bank,level());
   musicIndex=0;nextMusic=0;
   scene();
   for (const zone of hardwareDown) held.add(zone);

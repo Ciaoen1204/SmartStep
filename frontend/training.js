@@ -9,6 +9,7 @@ const games = cognitiveGames;
 const params = new URLSearchParams(location.search);
 const game = Object.hasOwn(games, params.get("game")) ? params.get("game") : "fruit";
 const mode = get("mode");
+let dailyDeck;
 const settings = JSON.parse(localStorage.getItem("mat-settings") || "{}");
 const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("step-mat-simulation") : null;
 const held = new Set();
@@ -30,6 +31,10 @@ function scene() {
   get("scene").innerHTML = cognitiveScene(game)+'<div id="stimulus" class="stimulus"></div>';
 }
 scene();
+if (game === "daily") {
+  stage.classList.add("daily-stage");
+  get("daily-question-note").hidden = false;
+}
 loadCognitiveBank(game).then(data=>{bank=data;bankReady=true;render();})
   .catch(()=>note("題庫載入失敗，請重新整理頁面。"));
 get("volume").value = settings.volume ?? 35;
@@ -44,10 +49,10 @@ document.documentElement.classList.toggle("reduced", Boolean(settings.reduced));
 function optionLabels(options,icons) {
   tiles.forEach((tile,i)=>{
     tile.querySelector("span").textContent=options[i];
-    tile.querySelector("i").innerHTML=game==="daily"?itemIcon(options[i]):cognitiveIcon(game,icons?.[i]??i);
+    tile.querySelector("i").innerHTML=game==="daily"?dailyOptionIcon(options[i]):cognitiveIcon(game,icons?.[i]??i);
   });
 }
-const defaultOptions={fruit:fruitNames,animal:animalOptions,daily:names,color:colorNames,forest:flowerNames};
+const defaultOptions={fruit:fruitNames,animal:animalOptions,daily:["雨傘","牙刷","水杯","枕頭"],color:colorNames,forest:flowerNames};
 optionLabels(defaultOptions[game]);
 
 function simulated() { return mode.value === "simulation"; }
@@ -212,14 +217,20 @@ function nextRound() {
     get("stimulus").replaceChildren();
     setPhase("memory-intro",1000);
   } else {
-    question = cognitiveQuestion(game,level(),simulated()?letters:availableZones,bank,shapeOnly,dailyFollowUp);
+    question = game === "daily" ? dailyDeck.next(simulated()?letters:availableZones,dailyFollowUp) : cognitiveQuestion(game,level(),simulated()?letters:availableZones,bank,shapeOnly,dailyFollowUp);
+    if (game === "daily" && !question) {
+      show("本難度題庫已完成");
+      note("本場已完成所有不重複題目。");
+      finish("completed");
+      return;
+    }
     dailyFollowUp=false;
     get("scene").removeAttribute("data-success-zone");
     get("stimulus").className = "stimulus";
     show(game==="daily"?"先看生活情境":question.label);
     const ruleChanged=game==="color"&&lastRule!==question.label;
     get("stimulus").innerHTML = ruleChanged?"":question.html;
-    optionLabels(game==="daily"?names:question.options,question.icons);
+    optionLabels(question.options,question.icons);
     if(question.present)get("stimulus").textContent = question.present;
     lastRule=question.label;
     setPhase(ruleChanged?"rule-change":"presenting",question.present?2500:ruleChanged?1500:550);
@@ -361,6 +372,7 @@ get("start").onclick = () => {
   elapsed = 0; activeSince = null; score = combo = correct = wrong = timeouts = 0;
   reactions = [];
   memoryRetry=false;replayCount=0;decision=null;lastRule=null;question=null;dailyFollowUp=false;
+  if (game === "daily") dailyDeck = createDailyQuestionDeck(bank,level());
   musicIndex=0;nextMusic=0;
   scene();
   if (!simulated()) for (const zone of hardwareDown) held.add(zone);
