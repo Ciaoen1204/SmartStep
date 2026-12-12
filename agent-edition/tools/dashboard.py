@@ -17,6 +17,7 @@ import uvicorn
 from serial_monitor import SERIAL_ERRORS, sensor_stream
 from training_store import database, now, prepare, register_training, use_postgres
 from wifi_sensors import WiFiSensors
+from analysis_service import register_analysis
 from agent_config import prepare_agent_tables
 from people import register_people
 from login import prepare_login, register_login
@@ -175,6 +176,7 @@ def create_app(port, source="usb"):
     if source == "wifi":
         wifi.register_routes(app)
     register_training(app)
+    register_analysis(app)
     register_people(app)
     register_login(app, database, now)
     register_plans(app)

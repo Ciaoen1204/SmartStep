@@ -12,7 +12,7 @@ if not exist ".venv\Scripts\python.exe" (
   )
   python -m venv .venv || goto failed
 )
-".venv\Scripts\python.exe" -c "import fastapi, uvicorn, websockets, serial, matplotlib, esptool, mpremote" >nul 2>&1
+".venv\Scripts\python.exe" -c "import fastapi, uvicorn, websockets, serial, matplotlib, esptool, mpremote, qrcode, dotenv; from google import genai" >nul 2>&1
 if errorlevel 1 ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto failed
 ".venv\Scripts\python.exe" -m pip check || goto failed
 echo Open http://localhost:8000

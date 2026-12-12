@@ -16,6 +16,7 @@ import uvicorn
 from serial_monitor import SERIAL_ERRORS, sensor_stream
 from training_store import database, now, prepare, register_training
 from wifi_sensors import WiFiSensors
+from analysis_service import register_analysis
 
 
 class Calibration(BaseModel):
@@ -148,6 +149,7 @@ def create_app(port, source="usb"):
     if source == "wifi":
         wifi.register_routes(app)
     register_training(app)
+    register_analysis(app)
     app.mount("/", StaticFiles(directory=Path(__file__).resolve().parents[1] / "frontend", html=True))
     return app
 

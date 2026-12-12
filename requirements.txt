@@ -5,3 +5,7 @@ matplotlib==3.10.9
 fastapi==0.162.5
 uvicorn==0.54.0
 websockets==16.1.1
+qrcode==8.2
+python-dotenv==1.2.4
+google-genai==2.33.0; python_version < '3.11'
+google-genai==3.9.0; python_version >= '3.11'

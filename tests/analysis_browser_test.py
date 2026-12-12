@@ -57,10 +57,12 @@ sys.path.insert(0,sys.argv[1]+'/tools')
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from training_store import prepare,register_training
+from analysis_service import register_analysis
 import uvicorn
 prepare()
 app=FastAPI()
 register_training(app)
+register_analysis(app)
 @app.get('/api/devices/status')
 def status():return {'connected':False}
 @app.get('/api/login/current')
@@ -68,7 +70,7 @@ def account():return {'user':None}
 app.mount('/',StaticFiles(directory=sys.argv[1]+'/frontend',html=True))
 uvicorn.run(app,host='127.0.0.1',port=int(sys.argv[2]),log_level='error')
 """
-    env = {**os.environ, 'STEP_MAT_DATABASE': str(db), 'AGENT_POSTGRES': '0'}
+    env = {**os.environ, 'STEP_MAT_DATABASE': str(db), 'AGENT_POSTGRES': '0', 'STEP_MAT_ENV':'off', 'GEMINI_API_KEY':''}
     with (tmp / (folder.name+'.log')).open('w') as log:
         process = subprocess.Popen([sys.executable, '-c', code, str(folder), str(http_port)], env=env, stdout=log, stderr=log)
         try:
@@ -89,6 +91,36 @@ uvicorn.run(app,host='127.0.0.1',port=int(sys.argv[2]),log_level='error')
             browser.value(f"document.querySelector('#analysis-session').value='{keys[0]}';document.querySelector('#analysis-session').dispatchEvent(new Event('change'))")
             assert browser.value("document.querySelectorAll('.analysis-chart').length") >= 4
             assert browser.value("document.querySelector('#analysis-detail').textContent.includes('150')")
+            assert browser.value("document.querySelectorAll('[data-analysis-share]').length") == 8
+            for kind in ['summary','distribution','speed_accuracy','gonogo','comparison','trends','session','table']:
+                browser.value(f"document.querySelector('[data-analysis-share=\"{kind}\"]').click()")
+                wait(lambda: browser.value("document.querySelector('#analysis-share-dialog').open"))
+                browser.value("document.querySelector('#analysis-share-base').value='http://192.168.1.22:8000';document.querySelector('#analysis-share-update').click()")
+                wait(lambda: browser.value("!document.querySelector('#analysis-share-result').hidden && document.querySelector('#analysis-share-image').naturalWidth>0"))
+                preview=browser.value("document.querySelector('#analysis-share-open').getAttribute('href')")
+                with urlopen(base+preview) as response:
+                    assert response.status==200
+                    assert '<svg' in response.read().decode() or kind in ['summary','distribution','gonogo','comparison','table']
+                assert browser.value("document.querySelector('#analysis-share-url').value.startsWith('http://192.168.1.22:8000/analysis-share/')")
+                browser.value("document.querySelector('#analysis-share-dialog').close()")
+            browser.value("document.querySelector('#analysis-ai-mode').value='rules';document.querySelector('#analysis-week-end').value='2099-01-01'")
+            for kind in ['ai_session','ai_weekly','ai_plan']:
+                browser.value(f"document.querySelector('[data-analysis-ai=\"{kind}\"]').click()")
+                wait(lambda: browser.value("!!document.querySelector('#analysis-ai-qr')"))
+                assert browser.value("document.querySelector('#analysis-ai-output').textContent.includes('規則摘要')")
+                assert browser.value("document.querySelector('#analysis-ai-output').textContent.includes('150')")
+                browser.value("document.querySelector('#analysis-ai-qr').click()")
+                wait(lambda: browser.value("document.querySelector('#analysis-share-dialog').open && !document.querySelector('#analysis-share-result').hidden"))
+                if kind=='ai_plan':
+                    browser.call('Emulation.setDeviceMetricsOverride', width=390, height=844, deviceScaleFactor=1, mobile=True)
+                    assert browser.value("document.querySelector('#analysis-share-dialog').scrollWidth <= document.querySelector('#analysis-share-dialog').clientWidth+1")
+                    import base64
+                    qr_output=ROOT/'outputs_analysis'
+                    qr_output.mkdir(exist_ok=True)
+                    shot=browser.call('Page.captureScreenshot',format='png',captureBeyondViewport=True)
+                    (qr_output/(folder.name+'-qr-mobile.png')).write_bytes(base64.b64decode(shot['data']))
+                    browser.call('Emulation.setDeviceMetricsOverride', width=1440, height=1050, deviceScaleFactor=1, mobile=False)
+                browser.value("document.querySelector('#analysis-share-dialog').close()")
             browser.value("window.capturedCSV=null;window.originalCreate=URL.createObjectURL;URL.createObjectURL=b=>{b.text().then(t=>window.capturedCSV=t);return window.originalCreate(b)};document.querySelector('#analysis-export').click()")
             wait(lambda: browser.value('window.capturedCSV!==null'))
             csv = browser.value('window.capturedCSV')
@@ -121,7 +153,7 @@ uvicorn.run(app,host='127.0.0.1',port=int(sys.argv[2]),log_level='error')
             wait(lambda: browser.value("!!document.querySelector('a[href=\"/analysis.html\"]')"))
             with urlopen(base+'/analysis.js') as response:
                 assert response.status == 200
-            print(folder.name+': browser filters, real API, sparse data, charts, CSV, deep link and mobile layout passed', flush=True)
+            print(folder.name+': filters, charts, CSV, 8 QR exports, 3 AI drafts, deep link and mobile layout passed', flush=True)
         finally:
             process.terminate()
             process.wait(timeout=8)

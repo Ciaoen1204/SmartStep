@@ -102,6 +102,7 @@
   }
   async function refresh() {
     const version=++generation;
+    window.dispatchEvent(new CustomEvent('analysis:loading'));
     $('analysis-export').disabled=true;
     if($('analysis-from').value && $('analysis-to').value && $('analysis-from').value>$('analysis-to').value){
       $('analysis-root').innerHTML=empty("開始日期須早於或等於結束日期");return;
@@ -141,6 +142,7 @@
     $('analysis-session').value=visible.some(r=>r.id===new URLSearchParams(location.search).get('id')) ? new URLSearchParams(location.search).get('id') : visible.at(-1).id;
     $('analysis-session').onchange=renderDetail;
     renderDetail();
+    window.dispatchEvent(new CustomEvent('analysis:ready',{detail:{rows:visible}}));
   }
   function renderTrends(rows) {
     const points=rows.map((r,i)=>{const m=metrics(r.events);return {x:i+1,y:m.median,text:`第 ${i+1} 場 · ${localDate(r.started_at)} · ${ms(m.median)}`};});
