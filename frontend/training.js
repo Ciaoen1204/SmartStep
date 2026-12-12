@@ -54,6 +54,7 @@ function optionLabels(options,icons) {
 }
 const defaultOptions={fruit:fruitNames,animal:animalOptions,daily:["雨傘","牙刷","水杯","枕頭"],color:colorNames,forest:flowerNames};
 optionLabels(defaultOptions[game]);
+get("difficulty").addEventListener("change", () => { if (game === "fruit") render(); });
 
 function simulated() { return mode.value === "simulation"; }
 function openTime() { return elapsed + (activeSince === null ? 0 : performance.now() - activeSince); }
@@ -73,6 +74,8 @@ function setPhase(next, ms = Infinity) {
   render();
 }
 function render() {
+  const fruitWordMode = game === "fruit" && level() === 1;
+  stage.classList.toggle("fruit-word-stage", fruitWordMode);
   const busy = !["idle", "ended", "save-error"].includes(phase);
   mode.disabled = get("difficulty").disabled = get("duration").disabled = busy;
   get("format").disabled = get("assist").disabled = get("shape-only").disabled = get("pace").disabled = busy;
@@ -86,6 +89,8 @@ function render() {
   get("connection").classList.toggle("online", connected);
   tiles[0].parentElement.classList.toggle("simulation", simulated());
   for (const tile of tiles) {
+    if (fruitWordMode) tile.setAttribute("aria-label", `${tile.querySelector("span").textContent}，${tile.dataset.zone} 區`);
+    else if (game === "fruit") tile.removeAttribute("aria-label");
     const active = assisted && phase === "cue" && tile.dataset.zone === target;
     tile.disabled = !simulated();
     tile.toggleAttribute("data-target", active);

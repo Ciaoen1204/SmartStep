@@ -160,6 +160,8 @@ function setPhase(next, ms = Infinity) {
   render();
 }
 function render() {
+  const fruitWordMode = game === "fruit" && level() === 1;
+  stage.classList.toggle("fruit-word-stage", fruitWordMode);
   const busy = !["idle", "ended", "save-error"].includes(phase);
   get("difficulty").disabled = get("duration").disabled = busy;
   get("reposition").disabled = busy;
@@ -176,6 +178,8 @@ function render() {
   get("connection").textContent = connected ? connectionType+" 已連線" : "等待 ESP32";
   get("connection").classList.toggle("online", connected);
   for (const tile of tiles) {
+    if (fruitWordMode) tile.setAttribute("aria-label", `${tile.querySelector("span").textContent}，${tile.dataset.zone} 區`);
+    else if (game === "fruit") tile.removeAttribute("aria-label");
     const active = assisted && phase === "cue" && tile.dataset.zone === target;
     tile.disabled = true;
     tile.toggleAttribute("data-target", active);

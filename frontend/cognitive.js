@@ -65,6 +65,8 @@ function cognitiveQuestion(game,level,zones,bank,shapeOnly,followUp=false){
   const letters=[..."ABCD"];
   let i=letters.indexOf(pick(zones));
   if(game==="fruit"){
+    if(level===1)return {target:letters[i],options:fruitNames,category:fruitNames[i],
+      label:"看中文，踩出對應的水果",html:`<strong class="fruit-word">${fruitNames[i]}</strong>`};
     const order=level===0?[i]:shuffle([0,1,2,3]);
     return {target:letters[i],options:fruitNames,category:fruitNames[i],
       label:level===2?["選出橙色、帶葉的柑橘","選出帶葉、外形像心形的水果","選出彎彎的黃色水果","選出一整串的小果實"][i]:"辨識畫面中的水果",

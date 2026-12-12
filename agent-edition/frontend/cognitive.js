@@ -93,6 +93,8 @@ function cognitiveQuestion(game,level,zones,bank,followUp=false){
   const letters=[..."ABCD"];
   let i=letters.indexOf(pick(zones));
   if(game==="fruit"){
+    if(level===1)return {target:letters[i],options:fruitNames,category:fruitNames[i],
+      label:"看中文，踩出對應的水果",html:`<strong class="fruit-word">${fruitNames[i]}</strong>`};
     if(level===2 && zones.length===4){
       const counts = shuffle([1,2,3,4]);
       const count = counts[i];
