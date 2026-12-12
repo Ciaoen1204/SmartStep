@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智慧踩踏地墊｜數據分析</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/analysis.css">
+  <script src="/game-art.js" defer></script>
+  <script src="/cognitive.js" defer></script>
+  <script src="/pages.js" defer></script>
+  <script src="/analysis.js" defer></script>
+</head>
+<body class="analysis-page">
+  <header>
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Smart Step Mat</a>
+    <nav aria-label="主要頁面"><a href="/">首頁</a><a href="/games.html">遊戲</a><a href="/history.html">紀錄</a><a href="/analysis.html" aria-current="page">數據分析</a><a href="/users.html">使用者管理</a><a href="/reports.html">報告</a><a href="/monitor.html">硬體</a><a href="/settings.html">設定</a></nav>
+    <span class="connection" id="device-state" role="status">讀取連線狀態</span>
+  </header>
+  <main>
+    <section class="intro"><p class="eyebrow">TRAINING PERFORMANCE</p><h1>遊戲數據分析</h1><p>查看反應速度、作答穩定度與歷次表現，將速度和正確率一起比較。</p></section>
+    <div class="filters" id="analysis-filters" role="group" aria-label="分析篩選條件">
+      <label>使用者<select id="analysis-user"><option value="">全部使用者</option></select></label>
+      <label>遊戲<select id="analysis-game"><option value="">全部遊戲</option></select></label>
+      <label>難度<select id="analysis-level"><option value="">全部難度</option><option value="easy">簡單</option><option value="normal">普通</option><option value="hard">困難</option></select></label>
+      <label>作答方式<select id="analysis-input"><option value="hardware">實體模式紀錄</option><option value="simulation">模擬測試</option><option value="">全部方式</option></select></label>
+      <label>場次狀態<select id="analysis-status"><option value="completed">已完成</option><option value="stopped">提前結束</option><option value="interrupted">中斷</option><option value="">全部已結束場次</option></select></label>
+      <label>輔助模式<select id="analysis-assist"><option value="no">無輔助</option><option value="yes">有輔助</option><option value="">全部</option></select></label>
+      <label>開始日期<input id="analysis-from" type="date"></label>
+      <label>結束日期<input id="analysis-to" type="date"></label>
+      <button id="analysis-reload" class="link-button" type="button">重新載入</button>
+      <button id="analysis-export" class="link-button primary" type="button" disabled>匯出分析 CSV</button>
+    </div>
+    <p class="analysis-note">預設顯示已完成、無輔助的實體模式紀錄。硬體模式標記無法證明是真人試玩，開發時的假裝置與刻意答錯紀錄仍須自行辨識。</p>
+    <div id="analysis-root" aria-live="polite" aria-busy="false"></div>
+    <section class="panel"><h2>計算與閱讀方式</h2><ul>
+      <li>反應時間統計納入正確、具有踩踏作答且時間有效的題目，單位為毫秒（ms）。無反應與 No-Go 抑制題不納入，零毫秒保留原值。</li>
+      <li>正確率為答對題數除以已記錄題數，包含逾時及 No-Go 題。尚未記錄的題目無法列入分母。跨場統計以逐題資料計算。</li>
+      <li>標準差使用樣本公式，變異係數為標準差除以平均值。百分位數使用線性插值。沒有資料或無法計算時顯示 —，請搭配有效題數閱讀。</li>
+      <li>趨勢按使用者、遊戲、難度、輸入方式、規則、題數／計時設定、輔助及速度分組。前後段比較按題目順序等分。</li>
+      <li>反應時間包含理解題目、動作和系統通訊延遲。這些圖表描述遊戲表現，無法直接判定認知缺損或訓練療效。</li>
+    </ul></section>
+  </main>
+</body>
+</html>

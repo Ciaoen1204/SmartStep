@@ -74,6 +74,7 @@ if (byId("home-stats")) {
 }
 if (byId("result-content")) {
   const key = new URLSearchParams(location.search).get("id");
+  if (byId("analysis-result")) byId("analysis-result").href = "/analysis.html?id=" + encodeURIComponent(key);
   read("training/session/"+encodeURIComponent(key)).then(row=>{
     byId("result-meta").textContent = [row.user_code,titles[row.game_mode],levels[row.difficulty],sources[row.input_mode],row.ruleset==="legacy"?"舊版規則":row.format==="practice"?"練習":row.format==="timed"?"計時挑戰":row.format+" 題挑戰",row.assisted?"使用輔助":null,date(row.started_at),statuses[row.status]].filter(Boolean).join(" · ");
     byId("replay").href = "/training.html?"+new URLSearchParams({game:row.game_mode,input:row.input_mode,user:row.user_id,

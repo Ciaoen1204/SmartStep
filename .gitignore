@@ -8,3 +8,5 @@ esp32/boards/*/config.py
 .env.*
 !.env.example
 agent-edition/tmp*/
+outputs_analysis/
+~$*.docx

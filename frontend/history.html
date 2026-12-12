@@ -12,9 +12,9 @@
 <body>
   <header>
     <a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Smart Step Mat</a>
-    <nav aria-label="主要頁面"><a href="/">首頁</a><a href="/games.html">遊戲</a><a href="/history.html">紀錄</a><a href="/monitor.html">硬體</a><a href="/settings.html">設定</a></nav>
+    <nav aria-label="主要頁面"><a href="/">首頁</a><a href="/games.html">遊戲</a><a href="/history.html">紀錄</a><a href="/analysis.html">數據分析</a><a href="/monitor.html">硬體</a><a href="/settings.html">設定</a></nav>
     <span class="connection" id="device-state" role="status">讀取連線狀態</span>
   </header>
-  <main><section class="intro"><h1>歷史紀錄</h1><p>依遊戲、難度或作答方式查看訓練表現。</p></section><div class="filters"><label>日期 <input id="date-filter" type="date"></label><label>遊戲 <select id="game-filter"><option value="">全部</option><option value="fruit">水果採集</option><option value="forest">森林尋路</option><option value="garden">花園舞步</option></select></label><label>難度 <select id="difficulty-filter"><option value="">全部</option><option value="easy">簡單</option><option value="normal">普通</option><option value="hard">困難</option></select></label><label>作答 <select id="input-filter"><option value="">全部</option><option value="hardware">實體地墊</option><option value="simulation">模擬測試</option></select></label><a id="csv" class="link-button" href="/api/training/export">匯出 CSV</a></div><div id="history-data"></div></main>
+  <main><section class="intro"><h1>歷史紀錄</h1><p>依遊戲、難度或作答方式查看訓練表現。</p><a class="link-button primary" href="/analysis.html">查看反應速度與數據分析</a></section><div class="filters"><label>日期 <input id="date-filter" type="date"></label><label>遊戲 <select id="game-filter"><option value="">全部</option><option value="fruit">水果採集</option><option value="forest">森林尋路</option><option value="garden">花園舞步</option></select></label><label>難度 <select id="difficulty-filter"><option value="">全部</option><option value="easy">簡單</option><option value="normal">普通</option><option value="hard">困難</option></select></label><label>作答 <select id="input-filter"><option value="">全部</option><option value="hardware">實體地墊</option><option value="simulation">模擬測試</option></select></label><a id="csv" class="link-button" href="/api/training/export">匯出 CSV</a></div><div id="history-data"></div></main>
 </body>
 </html>
