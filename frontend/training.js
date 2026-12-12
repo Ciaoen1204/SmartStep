@@ -21,7 +21,7 @@ let deadline = 0, elapsed = 0, activeSince = null, shown = 0, target, step = 0;
 let sequence = [], display = 0;
 let score = 0, combo = 0, correct = 0, wrong = 0, timeouts = 0, reactions = [];
 let audio;
-let musicIndex=0, nextMusic=0, musicVoice=null;
+const backgroundMusic = new GameBackgroundMusic();
 let bank = [], question, bankReady = false, trainingFormat, assisted, shapeOnly, dailyFollowUp=false;
 let memoryRetry = false, replayCount = 0, memoryCredit = 0, answerAt, decision, lastRule, pace=1;
 
@@ -134,23 +134,8 @@ function bell(success, frequency) {
   osc.connect(gain).connect(audio.destination);
   osc.start(t); osc.stop(t+0.2);
 }
-function playMusic(now) {
-  if(activeSince===null || !audio || audio.state!=="running" || !get("music").checked || get("muted").checked)return;
-  if(now<nextMusic)return;
-  nextMusic=now+2200;
-  const osc=audio.createOscillator(), gain=audio.createGain(), t=audio.currentTime;
-  const strength=Number(get("volume").value)*Number(get("music-volume").value)/260000;
-  if(!strength)return;
-  osc.frequency.value=[261.63,329.63,392,293.66,349.23,329.63][musicIndex++%6];
-  gain.gain.setValueAtTime(0,t);
-  gain.gain.linearRampToValueAtTime(strength,t+.45);
-  gain.gain.linearRampToValueAtTime(0,t+1.85);
-  osc.connect(gain).connect(audio.destination);
-  osc.start(t);osc.stop(t+1.85);
-  musicVoice=osc;
-  osc.onended=()=>{if(musicVoice===osc)musicVoice=null;};
-}
-function stopMusic(){if(musicVoice){musicVoice.stop();musicVoice=null;}}
+function playMusic() { backgroundMusic.sync(); }
+function stopMusic() { backgroundMusic.pause(); }
 function visuals(zone) {
   const scene = get("scene");
   const star=document.createElement("span");
@@ -183,6 +168,7 @@ function visuals(zone) {
   }
 }
 function countdown() {
+  backgroundMusic.start();
   show("3");
   setPhase("countdown", 1000);
   display = 3;
@@ -373,7 +359,7 @@ get("start").onclick = () => {
   reactions = [];
   memoryRetry=false;replayCount=0;decision=null;lastRule=null;question=null;dailyFollowUp=false;
   if (game === "daily") dailyDeck = createDailyQuestionDeck(bank,level());
-  musicIndex=0;nextMusic=0;
+  backgroundMusic.reset();
   scene();
   if (!simulated()) for (const zone of hardwareDown) held.add(zone);
   note("準備開始");
@@ -412,8 +398,6 @@ mode.onchange = () => {
   render();
 };
 get("contrast").onchange = () => document.documentElement.classList.toggle("contrast", get("contrast").checked);
-get("muted").onchange=()=>{if(get("muted").checked)stopMusic();};
-get("music").onchange=()=>{if(!get("music").checked)stopMusic();};
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && !["idle","paused","saving","save-error"].includes(phase)) pause("切回遊戲後可繼續。");
 });

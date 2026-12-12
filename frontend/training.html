@@ -8,11 +8,13 @@
   <link rel="stylesheet" href="/training-screen.css?v=fit-1">
   <link rel="stylesheet" href="/daily-game.css?v=objects-1">
   <script src="/daily-game.js?v=objects-1" defer></script>
+  <script src="/background-music.js?v=mp3-1" defer></script>
   <script src="game-art.js" defer></script>
   <script src="cognitive.js" defer></script>
-  <script src="training.js?v=daily-objects-1" defer></script>
+  <script src="training.js?v=mp3-music-1" defer></script>
 </head>
 <body>
+  <audio id="background-music" src="/audio/sub_clair-game-music-628077.mp3" loop preload="metadata"></audio>
   <header>
     <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Smart Step Mat</div>
     <nav aria-label="主要頁面"><a href="/">首頁</a><a href="/games.html">遊戲</a><a href="/history.html">紀錄</a><a href="/analysis.html">數據分析</a><a href="/monitor.html">硬體</a><a href="/settings.html">設定</a></nav>
@@ -46,7 +48,8 @@
         <label for="volume">音量</label><input type="range" id="volume" min="0" max="100" value="35">
         <label for="effects-volume">音效音量</label><input type="range" id="effects-volume" min="0" max="100" value="80">
         <label for="music-volume">背景音樂音量</label><input type="range" id="music-volume" min="0" max="100" value="25">
-        <label><input type="checkbox" id="music"> 播放背景音樂</label>
+        <label><input type="checkbox" id="music" checked> 播放背景音樂</label>
+        <p id="music-status" role="status">遊玩時播放背景音樂，可調整音量。</p>
         <label><input type="checkbox" id="muted"> 靜音</label>
 
       </section>
@@ -55,6 +58,7 @@
           <button id="pause" disabled>暫停</button>
           <button id="stop" disabled>結束</button>
           <button id="fullscreen">全螢幕</button>
+          <button id="music-toggle" type="button" aria-label="開關背景音樂" aria-pressed="true">音樂開啟</button>
         </div>
         <dl class="scores">
           <div><dt>剩餘時間</dt><dd id="remaining">30 秒</dd></div>
