@@ -1,0 +1,601 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:white;overflow:hidden}svg{display:block}</style><svg xmlns="http://www.w3.org/2000/svg" width="2620" height="2110" viewBox="0 0 2620 2110" role="img" aria-labelledby="title desc">
+<title id="title">Smart Step Mat 資料庫關聯圖</title><desc id="desc">Agent 完整版十二張資料表及獨立 QR 分享資料庫。僅呈現 DDL 定義的十條外鍵關聯。</desc>
+<style>text{font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif}.field{font-family:Consolas,"Microsoft JhengHei",monospace}</style>
+<rect x="0" y="0" width="2620" height="2110" rx="0" fill="#fff" stroke="none" />
+<text x="70" y="66" font-size="38" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">Smart Step Mat</text>
+<text x="70" y="108" font-size="28" fill="#3e617d" font-weight="600" text-anchor="start" font-family="sans-serif">資料庫關聯圖</text>
+<text x="2550" y="66" font-size="19" fill="#426f90" font-weight="700" text-anchor="end" font-family="sans-serif">AGENT EDITION</text>
+<text x="2550" y="103" font-size="18" fill="#62798b" font-weight="400" text-anchor="end" font-family="sans-serif">12 張主資料表 · 10 條外鍵關聯 · 1 張獨立分享表</text>
+<path d="M70 142H2550" stroke="#d7e2eb"/>
+<text x="70" y="181" font-size="17" fill="#6b8294" font-weight="600" text-anchor="start" font-family="sans-serif">週報、訓練計畫與照護</text>
+<text x="800" y="181" font-size="17" fill="#6b8294" font-weight="600" text-anchor="start" font-family="sans-serif">使用者與登入</text>
+<text x="1460" y="509" font-size="17" fill="#6b8294" font-weight="600" text-anchor="start" font-family="sans-serif">遊戲訓練紀錄</text>
+<text x="1460" y="1222" font-size="17" fill="#6b8294" font-weight="600" text-anchor="start" font-family="sans-serif">感測裝置與校正</text>
+<rect x="1415" y="1632" width="1180" height="330" rx="14" fill="#f6f9fc" stroke="#a8bac9" stroke-dasharray="9 6"/>
+<text x="1450" y="1673" font-size="21" fill="#3e617d" font-weight="700" text-anchor="start" font-family="sans-serif">獨立 SQLite 資料庫</text>
+<text x="1450" y="1702" font-size="17" fill="#6b8294" font-weight="400" text-anchor="start" font-family="sans-serif">analysis_exports.sqlite3</text>
+<text x="1940" y="1771" font-size="20" fill="#3e617d" font-weight="600" text-anchor="start" font-family="sans-serif">exports 不具有指向主資料庫的外鍵</text>
+<text x="1940" y="1805" font-size="18" fill="#64798b" font-weight="400" text-anchor="start" font-family="sans-serif">payload 儲存匯出當下的分析快照</text>
+<text x="1940" y="1838" font-size="18" fill="#64798b" font-weight="400" text-anchor="start" font-family="sans-serif">以隨機 token 連結提供 QR 掃碼閱讀</text>
+<text x="1940" y="1886" font-size="17" fill="#64798b" font-weight="400" text-anchor="start" font-family="sans-serif">與主資料庫分開保存</text>
+<path d="M800,287.0 L650,287 L650,313 L570,313.0" stroke="#647d90" stroke-width="2" fill="none"/>
+<path d="M791.0,294.0 L791.0,280.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M784.0,294.0 L784.0,280.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M570.0,305.0 L586.0,313.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M570.0,313.0 L586.0,313.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M570.0,321.0 L586.0,313.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<circle cx="597.0" cy="313.0" r="5" fill="#fff" stroke="#536b7d" stroke-width="2"/>
+<path d="M800,287.0 L670,287 L670,1003 L570,1003.0" stroke="#647d90" stroke-width="2" fill="none"/>
+<path d="M791.0,294.0 L791.0,280.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M784.0,294.0 L784.0,280.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M570.0,995.0 L586.0,1003.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M570.0,1003.0 L586.0,1003.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M570.0,1011.0 L586.0,1003.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<circle cx="597.0" cy="1003.0" r="5" fill="#fff" stroke="#536b7d" stroke-width="2"/>
+<path d="M800,287.0 L630,287 L630,1543 L570,1543.0" stroke="#647d90" stroke-width="2" fill="none"/>
+<path d="M791.0,294.0 L791.0,280.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M784.0,294.0 L784.0,280.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M570.0,1535.0 L586.0,1543.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M570.0,1543.0 L586.0,1543.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M570.0,1551.0 L586.0,1543.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<circle cx="597.0" cy="1543.0" r="5" fill="#fff" stroke="#536b7d" stroke-width="2"/>
+<path d="M800,287.0 L750,287 L750,647 L800,647.0" stroke="#647d90" stroke-width="2" fill="none"/>
+<path d="M791.0,294.0 L791.0,280.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M784.0,294.0 L784.0,280.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M791.0,654.0 L791.0,640.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<circle cx="777.0" cy="647.0" r="5" fill="#fff" stroke="#536b7d" stroke-width="2"/>
+<path d="M800,287.0 L730,287 L730,978 L800,978.0" stroke="#647d90" stroke-width="2" fill="none"/>
+<path d="M791.0,294.0 L791.0,280.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M784.0,294.0 L784.0,280.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M800.0,986.0 L784.0,978.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M800.0,978.0 L784.0,978.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M800.0,970.0 L784.0,978.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<circle cx="773.0" cy="978.0" r="5" fill="#fff" stroke="#536b7d" stroke-width="2"/>
+<path d="M800,287.0 L710,287 L710,1257 L800,1257.0" stroke="#647d90" stroke-width="2" fill="none"/>
+<path d="M791.0,294.0 L791.0,280.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M784.0,294.0 L784.0,280.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M791.0,1264.0 L791.0,1250.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<circle cx="777.0" cy="1257.0" r="5" fill="#fff" stroke="#536b7d" stroke-width="2"/>
+<path d="M1240,287.0 L1330,287 L1330,653 L1460,653.0" stroke="#647d90" stroke-width="2" fill="none"/>
+<path d="M1249.0,280.0 L1249.0,294.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M1256.0,280.0 L1256.0,294.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M1460.0,661.0 L1444.0,653.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M1460.0,653.0 L1444.0,653.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M1460.0,645.0 L1444.0,653.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<circle cx="1433.0" cy="653.0" r="5" fill="#fff" stroke="#536b7d" stroke-width="2"/>
+<path d="M1460,1337.0 L1400,1337 L1400,679 L1460,679.0" stroke="#647d90" stroke-width="2" fill="none"/>
+<path d="M1451.0,1344.0 L1451.0,1330.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<circle cx="1437.0" cy="1337.0" r="5" fill="#fff" stroke="#536b7d" stroke-width="2"/>
+<path d="M1460.0,687.0 L1444.0,679.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M1460.0,679.0 L1444.0,679.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M1460.0,671.0 L1444.0,679.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<circle cx="1433.0" cy="679.0" r="5" fill="#fff" stroke="#536b7d" stroke-width="2"/>
+<path d="M1900,627.0 L1990,627 L1990,653 L2100,653.0" stroke="#647d90" stroke-width="2" fill="none"/>
+<path d="M1909.0,620.0 L1909.0,634.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M1916.0,620.0 L1916.0,634.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M2100.0,661.0 L2084.0,653.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M2100.0,653.0 L2084.0,653.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M2100.0,645.0 L2084.0,653.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<circle cx="2073.0" cy="653.0" r="5" fill="#fff" stroke="#536b7d" stroke-width="2"/>
+<path d="M1900,1337.0 L2100,1337.0" stroke="#647d90" stroke-width="2" fill="none"/>
+<path d="M1909.0,1330.0 L1909.0,1344.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M1916.0,1330.0 L1916.0,1344.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M2100.0,1345.0 L2084.0,1337.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M2100.0,1337.0 L2084.0,1337.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<path d="M2100.0,1329.0 L2084.0,1337.0" stroke="#536b7d" stroke-width="2" fill="none"/>
+<circle cx="2073.0" cy="1337.0" r="5" fill="#fff" stroke="#536b7d" stroke-width="2"/>
+<rect x="803" y="214" width="440" height="224" rx="8" fill="#e5ebef" stroke="none" />
+<rect x="800" y="210" width="440" height="224" rx="7" fill="#fff" stroke="#9bb2c4" />
+<rect x="800" y="210" width="440" height="64" rx="7" fill="#98bdd6" stroke="none" />
+<rect x="800" y="266" width="440" height="8" rx="0" fill="#98bdd6" stroke="none" />
+<rect x="813" y="225" width="15" height="18" rx="2" fill="#eaf3fa" stroke="#537b99" />
+<path d="M817 229v10m4-10v10m4-10v10" stroke="#86a4bc"/>
+<text x="839" y="238" font-size="23" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">users</text>
+<text x="816" y="261" font-size="15" fill="#31536e" font-weight="400" text-anchor="start" font-family="sans-serif">使用者</text>
+<rect x="801" y="274" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="812" y="280" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="824" y="291" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<text x="894" y="293" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">id</text>
+<text x="1227" y="293" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<path d="M818 309l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="894" y="319" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">name</text>
+<text x="1227" y="319" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="801" y="326" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M818 335l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="894" y="345" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">created_at</text>
+<text x="1227" y="345" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="812" y="358" width="24" height="15" rx="3" fill="#6289aa" stroke="none" />
+<text x="824" y="369" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">UQ</text>
+<text x="894" y="371" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">code</text>
+<text x="1227" y="371" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="801" y="378" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M818 387l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="894" y="397" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">active</text>
+<text x="1227" y="397" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="801" y="404" width="438" height="29" rx="0" fill="#e1e7ec" stroke="none" />
+<text x="814" y="425" font-size="14" fill="#526b7e" font-weight="400" text-anchor="start" font-family="sans-serif">UNIQUE (code)</text>
+<rect x="1463" y="1264" width="440" height="250" rx="8" fill="#e5ebef" stroke="none" />
+<rect x="1460" y="1260" width="440" height="250" rx="7" fill="#fff" stroke="#9bb2c4" />
+<rect x="1460" y="1260" width="440" height="64" rx="7" fill="#98bdd6" stroke="none" />
+<rect x="1460" y="1316" width="440" height="8" rx="0" fill="#98bdd6" stroke="none" />
+<rect x="1473" y="1275" width="15" height="18" rx="2" fill="#eaf3fa" stroke="#537b99" />
+<path d="M1477 1279v10m4-10v10m4-10v10" stroke="#86a4bc"/>
+<text x="1499" y="1288" font-size="23" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">devices</text>
+<text x="1476" y="1311" font-size="15" fill="#31536e" font-weight="400" text-anchor="start" font-family="sans-serif">感測裝置</text>
+<rect x="1461" y="1324" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="1472" y="1330" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="1484" y="1341" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<text x="1554" y="1343" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">id</text>
+<text x="1887" y="1343" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M1478 1359l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="1369" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">device_name</text>
+<text x="1887" y="1369" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="1461" y="1376" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M1478 1385l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="1554" y="1395" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">ip_address</text>
+<text x="1887" y="1395" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M1478 1411l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="1554" y="1421" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">firmware_version</text>
+<text x="1887" y="1421" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="1461" y="1428" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M1478 1437l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="1554" y="1447" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">last_seen</text>
+<text x="1887" y="1447" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M1478 1463l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="1473" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">created_at</text>
+<text x="1887" y="1473" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="1461" y="1480" width="438" height="29" rx="0" fill="#e1e7ec" stroke="none" />
+<text x="1474" y="1501" font-size="14" fill="#526b7e" font-weight="400" text-anchor="start" font-family="sans-serif">Indexes</text>
+<rect x="1463" y="554" width="440" height="484" rx="8" fill="#e5ebef" stroke="none" />
+<rect x="1460" y="550" width="440" height="484" rx="7" fill="#fff" stroke="#9bb2c4" />
+<rect x="1460" y="550" width="440" height="64" rx="7" fill="#98bdd6" stroke="none" />
+<rect x="1460" y="606" width="440" height="8" rx="0" fill="#98bdd6" stroke="none" />
+<rect x="1473" y="565" width="15" height="18" rx="2" fill="#eaf3fa" stroke="#537b99" />
+<path d="M1477 569v10m4-10v10m4-10v10" stroke="#86a4bc"/>
+<text x="1499" y="578" font-size="23" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">training_sessions</text>
+<text x="1476" y="601" font-size="15" fill="#31536e" font-weight="400" text-anchor="start" font-family="sans-serif">訓練場次</text>
+<rect x="1461" y="614" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="1472" y="620" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="1484" y="631" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<text x="1554" y="633" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">id</text>
+<text x="1887" y="633" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="1472" y="646" width="24" height="15" rx="3" fill="#ba675b" stroke="none" />
+<text x="1484" y="657" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">FK</text>
+<text x="1554" y="659" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">user_id</text>
+<text x="1887" y="659" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="1461" y="666" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="1472" y="672" width="24" height="15" rx="3" fill="#ba675b" stroke="none" />
+<text x="1484" y="683" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">FK</text>
+<text x="1554" y="685" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">device_id</text>
+<text x="1887" y="685" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M1478 701l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="711" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">game_mode</text>
+<text x="1887" y="711" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="1461" y="718" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M1478 727l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="737" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">difficulty</text>
+<text x="1887" y="737" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M1478 753l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="763" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">input_mode</text>
+<text x="1887" y="763" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="1461" y="770" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M1478 779l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="789" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">started_at</text>
+<text x="1887" y="789" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M1478 805l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="1554" y="815" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">ended_at</text>
+<text x="1887" y="815" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="1461" y="822" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M1478 831l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="841" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">duration</text>
+<text x="1887" y="841" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">DOUBLE PRECISION</text>
+<path d="M1478 857l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="867" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">time_limit</text>
+<text x="1887" y="867" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="1461" y="874" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M1478 883l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="893" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">status</text>
+<text x="1887" y="893" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M1478 909l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="919" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">ruleset</text>
+<text x="1887" y="919" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="1461" y="926" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M1478 935l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="945" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">format</text>
+<text x="1887" y="945" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M1478 961l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="971" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">assisted</text>
+<text x="1887" y="971" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="1461" y="978" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M1478 987l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="997" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">pace</text>
+<text x="1887" y="997" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">DOUBLE PRECISION</text>
+<rect x="1461" y="1004" width="438" height="29" rx="0" fill="#e1e7ec" stroke="none" />
+<text x="1474" y="1025" font-size="14" fill="#526b7e" font-weight="400" text-anchor="start" font-family="sans-serif">Indexes</text>
+<rect x="2103" y="554" width="450" height="640" rx="8" fill="#e5ebef" stroke="none" />
+<rect x="2100" y="550" width="450" height="640" rx="7" fill="#fff" stroke="#9bb2c4" />
+<rect x="2100" y="550" width="450" height="64" rx="7" fill="#98bdd6" stroke="none" />
+<rect x="2100" y="606" width="450" height="8" rx="0" fill="#98bdd6" stroke="none" />
+<rect x="2113" y="565" width="15" height="18" rx="2" fill="#eaf3fa" stroke="#537b99" />
+<path d="M2117 569v10m4-10v10m4-10v10" stroke="#86a4bc"/>
+<text x="2139" y="578" font-size="23" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">training_events</text>
+<text x="2116" y="601" font-size="15" fill="#31536e" font-weight="400" text-anchor="start" font-family="sans-serif">逐題作答事件</text>
+<rect x="2101" y="614" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="2112" y="620" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="2124" y="631" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<text x="2194" y="633" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">id</text>
+<text x="2537" y="633" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="2112" y="646" width="24" height="15" rx="3" fill="#ba675b" stroke="none" />
+<text x="2124" y="657" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">FK</text>
+<text x="2194" y="659" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">session_id</text>
+<text x="2537" y="659" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="2101" y="666" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M2118 675l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="2194" y="685" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">task_id</text>
+<text x="2537" y="685" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<path d="M2118 701l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="2194" y="711" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">target_zone</text>
+<text x="2537" y="711" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="2101" y="718" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M2118 727l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="2194" y="737" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">actual_zone</text>
+<text x="2537" y="737" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M2118 753l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="2194" y="763" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">event_type</text>
+<text x="2537" y="763" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="2101" y="770" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M2118 779l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="2194" y="789" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">is_correct</text>
+<text x="2537" y="789" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<path d="M2118 805l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="2194" y="815" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">reaction_time</text>
+<text x="2537" y="815" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">DOUBLE PRECISION</text>
+<rect x="2101" y="822" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M2118 831l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="2194" y="841" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">event_time</text>
+<text x="2537" y="841" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M2118 857l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="2194" y="867" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">sequence_complete</text>
+<text x="2537" y="867" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="2101" y="874" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M2118 883l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="2194" y="893" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">category</text>
+<text x="2537" y="893" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M2118 909l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="2194" y="919" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">question_id</text>
+<text x="2537" y="919" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="2101" y="926" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M2118 935l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="2194" y="945" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">hint_used</text>
+<text x="2537" y="945" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<path d="M2118 961l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="2194" y="971" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">awarded</text>
+<text x="2537" y="971" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="2101" y="978" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M2118 987l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="2194" y="997" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">trial_type</text>
+<text x="2537" y="997" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M2118 1013l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="2194" y="1023" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">rule</text>
+<text x="2537" y="1023" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="2101" y="1030" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M2118 1039l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="2194" y="1049" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">stimulusColor</text>
+<text x="2537" y="1049" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M2118 1065l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="2194" y="1075" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">stimulusShape</text>
+<text x="2537" y="1075" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="2101" y="1082" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M2118 1091l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="2194" y="1101" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">isIncongruent</text>
+<text x="2537" y="1101" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<path d="M2118 1117l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="2194" y="1127" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">stimulusWord</text>
+<text x="2537" y="1127" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="2101" y="1134" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M2118 1143l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="2194" y="1153" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">optionOrder</text>
+<text x="2537" y="1153" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="2101" y="1160" width="448" height="29" rx="0" fill="#e1e7ec" stroke="none" />
+<text x="2114" y="1181" font-size="14" fill="#526b7e" font-weight="400" text-anchor="start" font-family="sans-serif">UNIQUE (session_id, task_id)</text>
+<rect x="2103" y="1264" width="450" height="276" rx="8" fill="#e5ebef" stroke="none" />
+<rect x="2100" y="1260" width="450" height="276" rx="7" fill="#fff" stroke="#9bb2c4" />
+<rect x="2100" y="1260" width="450" height="64" rx="7" fill="#98bdd6" stroke="none" />
+<rect x="2100" y="1316" width="450" height="8" rx="0" fill="#98bdd6" stroke="none" />
+<rect x="2113" y="1275" width="15" height="18" rx="2" fill="#eaf3fa" stroke="#537b99" />
+<path d="M2117 1279v10m4-10v10m4-10v10" stroke="#86a4bc"/>
+<text x="2139" y="1288" font-size="23" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">sensor_calibrations</text>
+<text x="2116" y="1311" font-size="15" fill="#31536e" font-weight="400" text-anchor="start" font-family="sans-serif">分區感測器校正</text>
+<rect x="2101" y="1324" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="2112" y="1330" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="2124" y="1341" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<rect x="2139" y="1330" width="24" height="15" rx="3" fill="#ba675b" stroke="none" />
+<text x="2151" y="1341" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">FK</text>
+<text x="2194" y="1343" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">device_id</text>
+<text x="2537" y="1343" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="2112" y="1356" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="2124" y="1367" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<text x="2194" y="1369" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">zone</text>
+<text x="2537" y="1369" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="2101" y="1376" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M2118 1385l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="2194" y="1395" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">gpio</text>
+<text x="2537" y="1395" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<path d="M2118 1411l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="2194" y="1421" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">baseline</text>
+<text x="2537" y="1421" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="2101" y="1428" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M2118 1437l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="2194" y="1447" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">press_threshold</text>
+<text x="2537" y="1447" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<path d="M2118 1463l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="2194" y="1473" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">release_threshold</text>
+<text x="2537" y="1473" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="2101" y="1480" width="448" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M2118 1489l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="2194" y="1499" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">updated_at</text>
+<text x="2537" y="1499" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="2101" y="1506" width="448" height="29" rx="0" fill="#e1e7ec" stroke="none" />
+<text x="2114" y="1527" font-size="14" fill="#526b7e" font-weight="400" text-anchor="start" font-family="sans-serif">PRIMARY KEY (device_id, zone)</text>
+<rect x="73" y="1444" width="500" height="250" rx="8" fill="#e5ebef" stroke="none" />
+<rect x="70" y="1440" width="500" height="250" rx="7" fill="#fff" stroke="#9bb2c4" />
+<rect x="70" y="1440" width="500" height="64" rx="7" fill="#98bdd6" stroke="none" />
+<rect x="70" y="1496" width="500" height="8" rx="0" fill="#98bdd6" stroke="none" />
+<rect x="83" y="1455" width="15" height="18" rx="2" fill="#eaf3fa" stroke="#537b99" />
+<path d="M87 1459v10m4-10v10m4-10v10" stroke="#86a4bc"/>
+<text x="109" y="1468" font-size="23" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">caregivers</text>
+<text x="86" y="1491" font-size="15" fill="#31536e" font-weight="400" text-anchor="start" font-family="sans-serif">照護者</text>
+<rect x="71" y="1504" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="82" y="1510" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="94" y="1521" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<text x="164" y="1523" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">id</text>
+<text x="557" y="1523" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="82" y="1536" width="24" height="15" rx="3" fill="#ba675b" stroke="none" />
+<text x="94" y="1547" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">FK</text>
+<text x="164" y="1549" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">user_id</text>
+<text x="557" y="1549" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="71" y="1556" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M88 1565l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="1575" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">name</text>
+<text x="557" y="1575" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M88 1591l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="1601" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">email</text>
+<text x="557" y="1601" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="71" y="1608" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M88 1617l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="1627" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">receive_reports</text>
+<text x="557" y="1627" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<path d="M88 1643l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="1653" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">created_at</text>
+<text x="557" y="1653" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="71" y="1660" width="498" height="29" rx="0" fill="#e1e7ec" stroke="none" />
+<text x="84" y="1681" font-size="14" fill="#526b7e" font-weight="400" text-anchor="start" font-family="sans-serif">Indexes</text>
+<rect x="803" y="1464" width="440" height="146" rx="8" fill="#e5ebef" stroke="none" />
+<rect x="800" y="1460" width="440" height="146" rx="7" fill="#fff" stroke="#9bb2c4" />
+<rect x="800" y="1460" width="440" height="64" rx="7" fill="#98bdd6" stroke="none" />
+<rect x="800" y="1516" width="440" height="8" rx="0" fill="#98bdd6" stroke="none" />
+<rect x="813" y="1475" width="15" height="18" rx="2" fill="#eaf3fa" stroke="#537b99" />
+<path d="M817 1479v10m4-10v10m4-10v10" stroke="#86a4bc"/>
+<text x="839" y="1488" font-size="23" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">agent_settings</text>
+<text x="816" y="1511" font-size="15" fill="#31536e" font-weight="400" text-anchor="start" font-family="sans-serif">Agent 設定</text>
+<rect x="801" y="1524" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="812" y="1530" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="824" y="1541" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<text x="894" y="1543" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">key</text>
+<text x="1227" y="1543" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M818 1559l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="894" y="1569" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">value</text>
+<text x="1227" y="1569" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="801" y="1576" width="438" height="29" rx="0" fill="#e1e7ec" stroke="none" />
+<text x="814" y="1597" font-size="14" fill="#526b7e" font-weight="400" text-anchor="start" font-family="sans-serif">獨立設定表，未定義外鍵</text>
+<rect x="73" y="214" width="500" height="458" rx="8" fill="#e5ebef" stroke="none" />
+<rect x="70" y="210" width="500" height="458" rx="7" fill="#fff" stroke="#9bb2c4" />
+<rect x="70" y="210" width="500" height="64" rx="7" fill="#98bdd6" stroke="none" />
+<rect x="70" y="266" width="500" height="8" rx="0" fill="#98bdd6" stroke="none" />
+<rect x="83" y="225" width="15" height="18" rx="2" fill="#eaf3fa" stroke="#537b99" />
+<path d="M87 229v10m4-10v10m4-10v10" stroke="#86a4bc"/>
+<text x="109" y="238" font-size="23" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">reports</text>
+<text x="86" y="261" font-size="15" fill="#31536e" font-weight="400" text-anchor="start" font-family="sans-serif">照護週報</text>
+<rect x="71" y="274" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="82" y="280" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="94" y="291" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<text x="164" y="293" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">id</text>
+<text x="557" y="293" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="82" y="306" width="24" height="15" rx="3" fill="#ba675b" stroke="none" />
+<text x="94" y="317" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">FK</text>
+<text x="164" y="319" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">user_id</text>
+<text x="557" y="319" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="71" y="326" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M88 335l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="345" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">period_start</text>
+<text x="557" y="345" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M88 361l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="371" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">period_end</text>
+<text x="557" y="371" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="71" y="378" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M88 387l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="397" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">stats_json</text>
+<text x="557" y="397" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M88 413l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="423" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">body</text>
+<text x="557" y="423" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="71" y="430" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M88 439l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="449" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">source</text>
+<text x="557" y="449" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M88 465l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="164" y="475" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">check_note</text>
+<text x="557" y="475" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="71" y="482" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M88 491l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="501" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">trigger</text>
+<text x="557" y="501" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M88 517l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="527" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">status</text>
+<text x="557" y="527" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="71" y="534" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M88 543l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="164" y="553" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">recipients</text>
+<text x="557" y="553" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M88 569l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="164" y="579" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">sent_at</text>
+<text x="557" y="579" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="71" y="586" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M88 595l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="164" y="605" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">error</text>
+<text x="557" y="605" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M88 621l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="631" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">created_at</text>
+<text x="557" y="631" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="71" y="638" width="498" height="29" rx="0" fill="#e1e7ec" stroke="none" />
+<text x="84" y="659" font-size="14" fill="#526b7e" font-weight="400" text-anchor="start" font-family="sans-serif">Indexes</text>
+<rect x="73" y="904" width="500" height="354" rx="8" fill="#e5ebef" stroke="none" />
+<rect x="70" y="900" width="500" height="354" rx="7" fill="#fff" stroke="#9bb2c4" />
+<rect x="70" y="900" width="500" height="64" rx="7" fill="#98bdd6" stroke="none" />
+<rect x="70" y="956" width="500" height="8" rx="0" fill="#98bdd6" stroke="none" />
+<rect x="83" y="915" width="15" height="18" rx="2" fill="#eaf3fa" stroke="#537b99" />
+<path d="M87 919v10m4-10v10m4-10v10" stroke="#86a4bc"/>
+<text x="109" y="928" font-size="23" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">training_plans</text>
+<text x="86" y="951" font-size="15" fill="#31536e" font-weight="400" text-anchor="start" font-family="sans-serif">訓練計畫</text>
+<rect x="71" y="964" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="82" y="970" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="94" y="981" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<text x="164" y="983" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">id</text>
+<text x="557" y="983" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="82" y="996" width="24" height="15" rx="3" fill="#ba675b" stroke="none" />
+<text x="94" y="1007" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">FK</text>
+<text x="164" y="1009" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">user_id</text>
+<text x="557" y="1009" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="71" y="1016" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M88 1025l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="1035" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">plan_json</text>
+<text x="557" y="1035" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M88 1051l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="1061" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">reason</text>
+<text x="557" y="1061" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="71" y="1068" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M88 1077l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="1087" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">evidence_json</text>
+<text x="557" y="1087" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M88 1103l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="1113" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">source</text>
+<text x="557" y="1113" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="71" y="1120" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M88 1129l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="164" y="1139" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">check_note</text>
+<text x="557" y="1139" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M88 1155l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="1165" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">status</text>
+<text x="557" y="1165" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="71" y="1172" width="498" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M88 1181l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="164" y="1191" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">created_at</text>
+<text x="557" y="1191" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M88 1207l4 4-4 4-4-4Z" fill="#fff" stroke="#6d9eb3"/>
+<text x="164" y="1217" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">approved_at</text>
+<text x="557" y="1217" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="71" y="1224" width="498" height="29" rx="0" fill="#e1e7ec" stroke="none" />
+<text x="84" y="1245" font-size="14" fill="#526b7e" font-weight="400" text-anchor="start" font-family="sans-serif">Indexes</text>
+<rect x="803" y="574" width="440" height="172" rx="8" fill="#e5ebef" stroke="none" />
+<rect x="800" y="570" width="440" height="172" rx="7" fill="#fff" stroke="#9bb2c4" />
+<rect x="800" y="570" width="440" height="64" rx="7" fill="#98bdd6" stroke="none" />
+<rect x="800" y="626" width="440" height="8" rx="0" fill="#98bdd6" stroke="none" />
+<rect x="813" y="585" width="15" height="18" rx="2" fill="#eaf3fa" stroke="#537b99" />
+<path d="M817 589v10m4-10v10m4-10v10" stroke="#86a4bc"/>
+<text x="839" y="598" font-size="23" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">tester_credentials</text>
+<text x="816" y="621" font-size="15" fill="#31536e" font-weight="400" text-anchor="start" font-family="sans-serif">密碼驗證</text>
+<rect x="801" y="634" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="812" y="640" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="824" y="651" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<rect x="839" y="640" width="24" height="15" rx="3" fill="#ba675b" stroke="none" />
+<text x="851" y="651" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">FK</text>
+<text x="894" y="653" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">user_id</text>
+<text x="1227" y="653" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<path d="M818 669l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="894" y="679" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">salt</text>
+<text x="1227" y="679" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">BYTEA</text>
+<rect x="801" y="686" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M818 695l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="894" y="705" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">password_hash</text>
+<text x="1227" y="705" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">BYTEA</text>
+<rect x="801" y="712" width="438" height="29" rx="0" fill="#e1e7ec" stroke="none" />
+<text x="814" y="733" font-size="14" fill="#526b7e" font-weight="400" text-anchor="start" font-family="sans-serif">Indexes</text>
+<rect x="803" y="879" width="440" height="172" rx="8" fill="#e5ebef" stroke="none" />
+<rect x="800" y="875" width="440" height="172" rx="7" fill="#fff" stroke="#9bb2c4" />
+<rect x="800" y="875" width="440" height="64" rx="7" fill="#98bdd6" stroke="none" />
+<rect x="800" y="931" width="440" height="8" rx="0" fill="#98bdd6" stroke="none" />
+<rect x="813" y="890" width="15" height="18" rx="2" fill="#eaf3fa" stroke="#537b99" />
+<path d="M817 894v10m4-10v10m4-10v10" stroke="#86a4bc"/>
+<text x="839" y="903" font-size="23" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">tester_sessions</text>
+<text x="816" y="926" font-size="15" fill="#31536e" font-weight="400" text-anchor="start" font-family="sans-serif">登入工作階段</text>
+<rect x="801" y="939" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="812" y="945" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="824" y="956" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<text x="894" y="958" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">token</text>
+<text x="1227" y="958" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="812" y="971" width="24" height="15" rx="3" fill="#ba675b" stroke="none" />
+<text x="824" y="982" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">FK</text>
+<text x="894" y="984" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">user_id</text>
+<text x="1227" y="984" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<rect x="801" y="991" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M818 1000l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="894" y="1010" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">expires_at</text>
+<text x="1227" y="1010" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">BIGINT</text>
+<rect x="801" y="1017" width="438" height="29" rx="0" fill="#e1e7ec" stroke="none" />
+<text x="814" y="1038" font-size="14" fill="#526b7e" font-weight="400" text-anchor="start" font-family="sans-serif">Indexes</text>
+<rect x="803" y="1184" width="440" height="172" rx="8" fill="#e5ebef" stroke="none" />
+<rect x="800" y="1180" width="440" height="172" rx="7" fill="#fff" stroke="#9bb2c4" />
+<rect x="800" y="1180" width="440" height="64" rx="7" fill="#98bdd6" stroke="none" />
+<rect x="800" y="1236" width="440" height="8" rx="0" fill="#98bdd6" stroke="none" />
+<rect x="813" y="1195" width="15" height="18" rx="2" fill="#eaf3fa" stroke="#537b99" />
+<path d="M817 1199v10m4-10v10m4-10v10" stroke="#86a4bc"/>
+<text x="839" y="1208" font-size="23" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">tester_names</text>
+<text x="816" y="1231" font-size="15" fill="#31536e" font-weight="400" text-anchor="start" font-family="sans-serif">登入名稱</text>
+<rect x="801" y="1244" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="812" y="1250" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="824" y="1261" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<rect x="839" y="1250" width="24" height="15" rx="3" fill="#ba675b" stroke="none" />
+<text x="851" y="1261" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">FK</text>
+<text x="894" y="1263" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">user_id</text>
+<text x="1227" y="1263" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">INTEGER</text>
+<path d="M818 1279l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="894" y="1289" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">name</text>
+<text x="1227" y="1289" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="801" y="1296" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="812" y="1302" width="24" height="15" rx="3" fill="#6289aa" stroke="none" />
+<text x="824" y="1313" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">UQ</text>
+<text x="894" y="1315" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">login_name</text>
+<text x="1227" y="1315" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="801" y="1322" width="438" height="29" rx="0" fill="#e1e7ec" stroke="none" />
+<text x="814" y="1343" font-size="14" fill="#526b7e" font-weight="400" text-anchor="start" font-family="sans-serif">UNIQUE (login_name)</text>
+<rect x="1463" y="1734" width="440" height="198" rx="8" fill="#e5ebef" stroke="none" />
+<rect x="1460" y="1730" width="440" height="198" rx="7" fill="#fff" stroke="#9bb2c4" />
+<rect x="1460" y="1730" width="440" height="64" rx="7" fill="#98bdd6" stroke="none" />
+<rect x="1460" y="1786" width="440" height="8" rx="0" fill="#98bdd6" stroke="none" />
+<rect x="1473" y="1745" width="15" height="18" rx="2" fill="#eaf3fa" stroke="#537b99" />
+<path d="M1477 1749v10m4-10v10m4-10v10" stroke="#86a4bc"/>
+<text x="1499" y="1758" font-size="23" fill="#15344e" font-weight="700" text-anchor="start" font-family="sans-serif">exports</text>
+<text x="1476" y="1781" font-size="15" fill="#31536e" font-weight="400" text-anchor="start" font-family="sans-serif">分析與 QR 分享快照</text>
+<rect x="1461" y="1794" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<rect x="1472" y="1800" width="24" height="15" rx="3" fill="#d8af38" stroke="none" />
+<text x="1484" y="1811" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">PK</text>
+<text x="1554" y="1813" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">token</text>
+<text x="1887" y="1813" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M1478 1829l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="1839" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">created_at</text>
+<text x="1887" y="1839" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="1461" y="1846" width="438" height="26" rx="0" fill="#f1f6fa" stroke="none" />
+<path d="M1478 1855l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="1865" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">kind</text>
+<text x="1887" y="1865" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<path d="M1478 1881l4 4-4 4-4-4Z" fill="#6d9eb3" stroke="#6d9eb3"/>
+<text x="1554" y="1891" font-size="17" fill="#253748" font-weight="400" text-anchor="start" font-family="Consolas,monospace">payload</text>
+<text x="1887" y="1891" font-size="15" fill="#6c7d8a" font-weight="400" text-anchor="end" font-family="Consolas,monospace">TEXT</text>
+<rect x="1461" y="1898" width="438" height="29" rx="0" fill="#e1e7ec" stroke="none" />
+<text x="1474" y="1919" font-size="14" fill="#526b7e" font-weight="400" text-anchor="start" font-family="sans-serif">Indexes</text>
+<rect x="70" y="1990" width="2480" height="1" rx="0" fill="#d7e2eb" stroke="none" />
+<text x="70" y="2031" font-size="17" fill="#426079" font-weight="600" text-anchor="start" font-family="sans-serif">PK 主鍵    FK 外鍵    UQ 唯一鍵</text>
+<text x="670" y="2031" font-size="17" fill="#426079" font-weight="400" text-anchor="start" font-family="sans-serif">|| 恰一筆    ○| 零或一筆    ○&lt; 零至多筆</text>
+<text x="1480" y="2031" font-size="17" fill="#64798b" font-weight="400" text-anchor="start" font-family="sans-serif">JSON 文字欄位未額外定義外鍵。時間欄位型別依現有 DDL。</text>
+<text x="70" y="2072" font-size="17" fill="#64798b" font-weight="400" text-anchor="start" font-family="sans-serif">依 agent_schema.sql 與 analysis_service.py 製作。實線僅代表實際宣告的外鍵，未直接查詢雲端實例。</text>
+</svg>

@@ -1,0 +1,893 @@
+{
+  "users": {
+    "fields": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "created_at",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "code",
+        "type": "TEXT",
+        "pk": false,
+        "unique": true,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "active",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      }
+    ],
+    "constraints": []
+  },
+  "devices": {
+    "fields": [
+      {
+        "name": "id",
+        "type": "TEXT",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "device_name",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "ip_address",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "firmware_version",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "last_seen",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "created_at",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      }
+    ],
+    "constraints": []
+  },
+  "training_sessions": {
+    "fields": [
+      {
+        "name": "id",
+        "type": "TEXT",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": [
+          "users",
+          "id"
+        ]
+      },
+      {
+        "name": "device_id",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": [
+          "devices",
+          "id"
+        ]
+      },
+      {
+        "name": "game_mode",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "difficulty",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "input_mode",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "started_at",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "ended_at",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "duration",
+        "type": "DOUBLE PRECISION",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "time_limit",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "status",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "ruleset",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "format",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "assisted",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "pace",
+        "type": "DOUBLE PRECISION",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      }
+    ],
+    "constraints": []
+  },
+  "training_events": {
+    "fields": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "session_id",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": [
+          "training_sessions",
+          "id"
+        ]
+      },
+      {
+        "name": "task_id",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "target_zone",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "actual_zone",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "event_type",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "is_correct",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "reaction_time",
+        "type": "DOUBLE PRECISION",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "event_time",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "sequence_complete",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "category",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "question_id",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "hint_used",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "awarded",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "trial_type",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "rule",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "stimulusColor",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "stimulusShape",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "isIncongruent",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "stimulusWord",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "optionOrder",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      }
+    ],
+    "constraints": [
+      "UNIQUE(session_id, task_id)"
+    ]
+  },
+  "sensor_calibrations": {
+    "fields": [
+      {
+        "name": "device_id",
+        "type": "TEXT",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": [
+          "devices",
+          "id"
+        ]
+      },
+      {
+        "name": "zone",
+        "type": "TEXT",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "gpio",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "baseline",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "press_threshold",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "release_threshold",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "updated_at",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      }
+    ],
+    "constraints": [
+      "PRIMARY KEY(device_id, zone)"
+    ]
+  },
+  "caregivers": {
+    "fields": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": [
+          "users",
+          "id"
+        ]
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "email",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "receive_reports",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "created_at",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      }
+    ],
+    "constraints": []
+  },
+  "agent_settings": {
+    "fields": [
+      {
+        "name": "key",
+        "type": "TEXT",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "value",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      }
+    ],
+    "constraints": []
+  },
+  "reports": {
+    "fields": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": [
+          "users",
+          "id"
+        ]
+      },
+      {
+        "name": "period_start",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "period_end",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "stats_json",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "body",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "source",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "check_note",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "trigger",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "status",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "recipients",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "sent_at",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "error",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "created_at",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      }
+    ],
+    "constraints": []
+  },
+  "training_plans": {
+    "fields": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": [
+          "users",
+          "id"
+        ]
+      },
+      {
+        "name": "plan_json",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "reason",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "evidence_json",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "source",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "check_note",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      },
+      {
+        "name": "status",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "created_at",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "approved_at",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": true,
+        "fk": null
+      }
+    ],
+    "constraints": []
+  },
+  "tester_credentials": {
+    "fields": [
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": [
+          "users",
+          "id"
+        ]
+      },
+      {
+        "name": "salt",
+        "type": "BYTEA",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "password_hash",
+        "type": "BYTEA",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      }
+    ],
+    "constraints": []
+  },
+  "tester_sessions": {
+    "fields": [
+      {
+        "name": "token",
+        "type": "TEXT",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": [
+          "users",
+          "id"
+        ]
+      },
+      {
+        "name": "expires_at",
+        "type": "BIGINT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      }
+    ],
+    "constraints": []
+  },
+  "tester_names": {
+    "fields": [
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": [
+          "users",
+          "id"
+        ]
+      },
+      {
+        "name": "name",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "login_name",
+        "type": "TEXT",
+        "pk": false,
+        "unique": true,
+        "nullable": false,
+        "fk": null
+      }
+    ],
+    "constraints": []
+  },
+  "exports": {
+    "fields": [
+      {
+        "name": "token",
+        "type": "TEXT",
+        "pk": true,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "created_at",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "kind",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      },
+      {
+        "name": "payload",
+        "type": "TEXT",
+        "pk": false,
+        "unique": false,
+        "nullable": false,
+        "fk": null
+      }
+    ],
+    "constraints": []
+  }
+}
